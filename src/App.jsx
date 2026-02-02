@@ -1,0 +1,208 @@
+import React from "react";
+import { Download, ArrowRight, Github, Linkedin } from "lucide-react"; 
+import Navbar from "./Navbar"; 
+import DotGrid from "./components/DotGrid/index"; 
+import ProfileCard from "./components/ProfileCard/index"; 
+import TextType from "./components/TextType/index"; 
+import ScrollVelocity from "./components/ScrollVelocity/index"; 
+import SplitText from "./components/SplitText/index"; 
+
+// Pastikan path ini sesuai dengan lokasi file komponen kamu
+import Lanyard from "./components/Lanyard/index"; 
+
+function App() {
+  return (
+    <div className="relative w-full bg-black text-white selection:bg-gray-500/30 font-poppins overflow-x-hidden">
+      
+      {/* 1. Navbar Fixed */}
+      <Navbar />
+
+      {/* 2. HERO SECTION */}
+      <section 
+        id="hero" 
+        className="relative min-h-screen w-full flex items-center justify-center border-b border-white/5 pt-20 md:pt-0"
+      >
+        <div className="absolute inset-0 z-0 w-full h-full">
+          <DotGrid
+            dotSize={2}
+            gap={24}
+            baseColor="#1a1a1a"
+            activeColor="#ffffff"
+            proximity={100}
+            shockRadius={200}
+          />
+        </div>
+
+        {/* Gradient Orbs */}
+        <div className="absolute top-[-10%] right-0 w-[600px] h-[600px] bg-gradient-to-b from-white/10 to-transparent blur-[120px] rounded-full pointer-events-none opacity-50" />
+        <div className="absolute bottom-0 left-[-10%] w-[500px] h-[500px] bg-zinc-800/20 blur-[100px] rounded-full pointer-events-none" />
+
+        <div className="relative z-10 container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center md:pl-40">
+          
+          <div className="text-left space-y-6 order-2 lg:order-1 pointer-events-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 w-fit backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              </span>
+              <span className="text-[10px] uppercase tracking-widest text-gray-300 font-semibold">Available for Work</span>
+            </div>
+
+            <div className="space-y-1">
+              <h2 className="text-lg md:text-xl text-gray-400 font-medium tracking-wide">
+                Hello, I'm
+              </h2>
+              <div className="text-4xl md:text-5xl font-bold leading-tight drop-shadow-lg min-h-[3.5rem] flex items-center">
+                <TextType
+                  as="h1"
+                  text={["Rendy Krisna", "Fullstack Developer"]} 
+                  typingSpeed={80}
+                  deletingSpeed={50}
+                  pauseDuration={2500}
+                  loop={true}
+                  textColors={['#ffffff', '#9ca3af']} 
+                  cursorCharacter="|"
+                  cursorClassName="text-gray-500 ml-1 font-light"
+                />
+              </div>
+              <p className="text-xl text-gray-400 font-light pt-2">
+                Fullstack Developer
+              </p>
+            </div>
+
+            <p className="text-zinc-500 text-sm md:text-base max-w-md leading-relaxed">
+              Menciptakan solusi digital yang presisi, minimalis, dan berkinerja tinggi. Spesialis dalam pengembangan web modern dengan sentuhan estetika.
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a 
+                href="#" 
+                className="group flex items-center gap-2 px-6 py-2.5 bg-white text-black text-sm font-bold rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
+              >
+                <Download size={16} />
+                Download CV
+              </a>
+              <a 
+                href="#projects" 
+                className="group flex items-center gap-2 px-6 py-2.5 bg-transparent border border-zinc-700 text-white text-sm font-medium rounded-full hover:bg-zinc-900 hover:border-white transition-all active:scale-95"
+              >
+                Projects
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
+
+            <div className="flex gap-4 pt-4 text-zinc-600">
+                <Github size={20} className="hover:text-white cursor-pointer transition-colors"/>
+                <Linkedin size={20} className="hover:text-white cursor-pointer transition-colors"/>
+            </div>
+          </div>
+
+          <div className="flex justify-center lg:justify-start order-1 lg:order-2 pointer-events-auto pl-0 md:pl-20">
+             <div className="transform scale-90 md:scale-100 transition-transform">
+                <ProfileCard 
+                  name="M. Rendy Krisna"
+                  title="Fullstack Developer"
+                  handle="@rendykrisna"
+                  status="Online"
+                  contactText="Hire Me"
+                  avatarUrl="https://api.dicebear.com/9.x/notionists/svg?seed=Rendy"
+                  showUserInfo={true}
+                  enableTilt={true}
+                  enableMobileTilt={false}
+                  showIcon={true}
+                  showBehindGlow={true}
+                  behindGlowColor="rgba(255, 255, 255, 0.15)" 
+                  customInnerGradient="linear-gradient(135deg, #0f0f0f 0%, #27272a 100%)"
+                  onContactClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                />
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SCROLL VELOCITY */}
+      <ScrollVelocity 
+        texts={["FULLSTACK DEVELOPER", "REACT JS", "LARAVEL", "CREATIVE DESIGN"]} 
+        velocity={1} 
+        className="py-12"
+      />
+
+     {/* 4. ABOUT SECTION */}
+      <section 
+        id="about" 
+        className="min-h-screen flex items-center justify-center bg-zinc-950 py-24 border-b border-white/5 relative overflow-hidden md:pl-20"
+      >
+        {/* Background Accent (Optional) */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="container mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            
+            {/* KIRI: Teks Deskripsi */}
+            <div className="space-y-6 order-2 lg:order-1">
+                <div className="space-y-3">
+                    <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tighter">About Me</h2>
+                    <div className="w-24 h-1.5 bg-gradient-to-r from-zinc-700 to-transparent rounded-full"></div>
+                </div>
+
+                {/* Container text dengan min-height agar tidak layout shift saat animasi */}
+                <div className="text-zinc-400 leading-relaxed text-lg md:text-xl text-justify min-h-[200px]">
+                    <SplitText
+                        text="I’m Muhammad Rendy Krisna, a full-stack developer passionate about building modern, high-performance applications with an intuitive user experience. I enjoy working with the latest technologies like Artificial Intelligence, Machine Learning, and cloud-based development, blending creativity with precision to deliver impactful solutions. With over three years of experience and more than 20 completed projects, I’m committed to helping users and businesses grow in the digital era through functional, aesthetic, and scalable digital products."
+                        className="inline-block"
+                        delay={15} 
+                    />
+                </div>
+
+                {/* Stats Counter */}
+                <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10">
+                    <div className="text-center lg:text-left">
+                        <h3 className="text-3xl md:text-4xl font-bold text-white">3+</h3>
+                        <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Years Exp</p>
+                    </div>
+                    <div className="text-center lg:text-left">
+                        <h3 className="text-3xl md:text-4xl font-bold text-white">20+</h3>
+                        <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Projects</p>
+                    </div>
+                    <div className="text-center lg:text-left">
+                        <h3 className="text-3xl md:text-4xl font-bold text-white">10+</h3>
+                        <p className="text-xs text-zinc-500 uppercase tracking-wider mt-1">Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            {/* KANAN: Lanyard Interactive */}
+            <div className="order-1 lg:order-4 w-full flex justify-center lg:justify-end ">
+                <div className="relative w-full max-w-[600px] h-[600px] bg-zinc-900/40 rounded-3xl border border-white/5 overflow-hidden shadow-2xl backdrop-blur-sm">
+                    {/* Gradient Background untuk Lanyard Box */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent z-0 pointer-events-none"></div>
+                    
+                    {/* Area Render Lanyard */}
+                    <div className="relative z-10 w-full h-full cursor-grab active:cursor-grabbing">
+                        <Lanyard 
+                            position={[0, 0, 18]} // Sedikit zoom out agar kartu pas
+                            gravity={[0, -40, 0]} 
+                        /> 
+                    </div>
+                </div>
+            </div>
+
+        </div>
+      </section>
+
+      <section id="tools" className="min-h-screen flex items-center justify-center border-b border-white/5">
+        <h1 className="text-3xl font-bold text-zinc-700">Tech Stack</h1>
+      </section>
+
+      <section id="projects" className="min-h-screen flex items-center justify-center border-b border-white/5 bg-zinc-950">
+        <h1 className="text-3xl font-bold text-zinc-700">Projects</h1>
+      </section>
+
+       <section id="contact" className="min-h-screen flex items-center justify-center border-b border-white/5">
+        <h1 className="text-3xl font-bold text-zinc-700">Contact</h1>
+      </section>
+
+    </div>
+  );
+}
+
+export default App;
