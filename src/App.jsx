@@ -1,14 +1,19 @@
 import React from "react";
-import { Download, ArrowRight, Github, Linkedin } from "lucide-react"; 
+import { Download, ArrowRight, Github, Linkedin, ExternalLink } from "lucide-react"; 
+
+// --- COMPONENTS ---
 import Navbar from "./Navbar"; 
 import DotGrid from "./components/DotGrid/index"; 
 import ProfileCard from "./components/ProfileCard/index"; 
 import TextType from "./components/TextType/index"; 
 import ScrollVelocity from "./components/ScrollVelocity/index"; 
 import SplitText from "./components/SplitText/index"; 
-
-// Pastikan path ini sesuai dengan lokasi file komponen kamu
 import Lanyard from "./components/Lanyard/index"; 
+import LogoLoop from "./components/LogoLoop/index"; 
+import SpotlightCard from "./components/SpotlightCard/index"; 
+
+// --- IMPORT DATA DARI DATA.JS ---
+import { techLogos, projects } from "./data"; 
 
 function App() {
   return (
@@ -127,7 +132,7 @@ function App() {
         className="py-12"
       />
 
-     {/* 4. ABOUT SECTION */}
+      {/* 4. ABOUT SECTION */}
       <section 
         id="about" 
         className="min-h-screen flex items-center justify-center bg-zinc-950 py-24 border-b border-white/5 relative overflow-hidden md:pl-20"
@@ -144,7 +149,6 @@ function App() {
                     <div className="w-24 h-1.5 bg-gradient-to-r from-zinc-700 to-transparent rounded-full"></div>
                 </div>
 
-                {/* Container text dengan min-height agar tidak layout shift saat animasi */}
                 <div className="text-zinc-400 leading-relaxed text-lg md:text-xl text-justify min-h-[200px]">
                     <SplitText
                         text="I’m Muhammad Rendy Krisna, a full-stack developer passionate about building modern, high-performance applications with an intuitive user experience. I enjoy working with the latest technologies like Artificial Intelligence, Machine Learning, and cloud-based development, blending creativity with precision to deliver impactful solutions. With over three years of experience and more than 20 completed projects, I’m committed to helping users and businesses grow in the digital era through functional, aesthetic, and scalable digital products."
@@ -179,7 +183,7 @@ function App() {
                     {/* Area Render Lanyard */}
                     <div className="relative z-10 w-full h-full cursor-grab active:cursor-grabbing">
                         <Lanyard 
-                            position={[0, 0, 18]} // Sedikit zoom out agar kartu pas
+                            position={[0, 0, 18]} 
                             gravity={[0, -40, 0]} 
                         /> 
                     </div>
@@ -189,14 +193,120 @@ function App() {
         </div>
       </section>
 
-      <section id="tools" className="min-h-screen flex items-center justify-center border-b border-white/5">
-        <h1 className="text-3xl font-bold text-zinc-700">Tech Stack</h1>
+      {/* 5. TECH STACK SECTION (LOGO LOOP) */}
+      <section id="tools" className="py-24 flex flex-col items-center justify-center border-b border-white/5 bg-black overflow-hidden">
+        <div className="container mx-auto px-6 mb-12 text-center">
+             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tighter">Tech Stack</h2>
+             <p className="text-zinc-400 max-w-xl mx-auto">Technologies and tools I use to craft high-performance digital solutions.</p>
+        </div>
+        
+        <div className="w-full relative">
+            {/* Loop 1 */}
+            <LogoLoop
+                logos={techLogos}
+                speed={60}
+                direction="left"
+                logoHeight={50}
+                gap={80}
+                hoverSpeed={0}
+                scaleOnHover={true}
+                fadeOut={true}
+                fadeOutColor="#000000"
+                ariaLabel="Technology partners"
+            />
+            
+            {/* Loop 2 (Reverse) */}
+            <div className="mt-10">
+                <LogoLoop
+                    logos={[...techLogos].reverse()} 
+                    speed={60}
+                    direction="right"
+                    logoHeight={50}
+                    gap={80}
+                    hoverSpeed={0}
+                    scaleOnHover={true}
+                    fadeOut={true}
+                    fadeOutColor="#000000"
+                    ariaLabel="Technology partners reverse"
+                />
+            </div>
+        </div>
       </section>
 
-      <section id="projects" className="min-h-screen flex items-center justify-center border-b border-white/5 bg-zinc-950">
-        <h1 className="text-3xl font-bold text-zinc-700">Projects</h1>
+      {/* 6. PROJECTS SECTION (DENGAN GAMBAR & ICON) */}
+      <section id="projects" className="min-h-screen py-24 bg-zinc-950 border-b border-white/5 relative">
+        <div className="container mx-auto px-6">
+            
+            <div className="mb-16 md:pl-12">
+                 <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tighter">Selected Projects</h2>
+                 <div className="w-24 h-1.5 bg-gradient-to-r from-zinc-700 to-transparent rounded-full mt-3"></div>
+            </div>
+
+            {/* Grid Layout untuk Project Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-0 md:px-12">
+                {projects.map((project, index) => (
+                    <SpotlightCard 
+                        key={index} 
+                        className="h-full flex flex-col group cursor-default p-0 overflow-hidden border-zinc-800 bg-zinc-900/50" 
+                        spotlightColor="rgba(255, 255, 255, 0.1)"
+                    >
+                        {/* 1. PROJECT IMAGE (Cover) */}
+                        <div className="relative w-full h-48 overflow-hidden">
+                            <img 
+                                src={project.image} 
+                                alt={project.title} 
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            />
+                            {/* Overlay Gradient */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent opacity-80" />
+                        </div>
+
+                        {/* 2. PROJECT CONTENT */}
+                        <div className="flex-1 relative z-10 flex flex-col p-6 -mt-4">
+                            
+                            <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
+                                {project.title}
+                            </h3>
+                            
+                            <p className="text-zinc-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                                {project.description}
+                            </p>
+                            
+                            {/* 3. TECH STACK ICONS (Dari Data.js) */}
+                            <div className="flex flex-wrap items-center gap-3 mb-6 pt-4 border-t border-white/5">
+                                {project.techIcons.map((tech, i) => (
+                                    <div key={i} className="group/icon relative">
+                                        <div className={`text-zinc-500 transition-colors duration-300 ${tech.color}`}>
+                                            {tech.icon}
+                                        </div>
+                                        {/* Simple Tooltip (Optional) */}
+                                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-[10px] text-white rounded opacity-0 group-hover/icon:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/10">
+                                            {tech.name}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* 4. LINKS FOOTER */}
+                            <div className="flex items-center gap-4 mt-auto">
+                                <a href={project.github} className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors bg-white/5 px-3 py-1.5 rounded-full hover:bg-white/10 border border-white/5">
+                                    <Github size={14} />
+                                    <span>Code</span>
+                                </a>
+                                <a href={project.link} className="flex items-center gap-2 text-sm text-zinc-400 hover:text-blue-400 transition-colors bg-white/5 px-3 py-1.5 rounded-full hover:bg-white/10 border border-white/5">
+                                    <ExternalLink size={14} />
+                                    <span>Live</span>
+                                </a>
+                            </div>
+
+                        </div>
+                    </SpotlightCard>
+                ))}
+            </div>
+        </div>
       </section>
 
+      {/* 7. CONTACT SECTION */}
        <section id="contact" className="min-h-screen flex items-center justify-center border-b border-white/5">
         <h1 className="text-3xl font-bold text-zinc-700">Contact</h1>
       </section>
