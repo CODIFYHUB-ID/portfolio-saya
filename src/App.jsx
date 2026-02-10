@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Download, ArrowRight, Github, Linkedin, ExternalLink } from "lucide-react"; 
-
+import Lenis from 'lenis'; // Import Lenis
 // --- COMPONENTS ---
 import Navbar from "./Navbar"; 
 import DotGrid from "./components/DotGrid/index"; 
@@ -11,13 +11,41 @@ import SplitText from "./components/SplitText/index";
 import Lanyard from "./components/Lanyard/index"; 
 import LogoLoop from "./components/LogoLoop/index"; 
 import SpotlightCard from "./components/SpotlightCard/index"; 
+import Contact from "./components/Contact/index"; 
+import Footer from "./components/Footer/index"; // IMPORT BARU
+import fotoRendy from "@/assets/foto.png";
 
 // --- IMPORT DATA DARI DATA.JS ---
 import { techLogos, projects } from "./data"; 
 
 function App() {
+  useEffect(() => {
+    // Inisialisasi Lenis (Smooth Scroll)
+    const lenis = new Lenis({
+      duration: 1.2, // Durasi scroll (makin besar makin smooth/lambat)
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing function custom
+      direction: 'vertical', 
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false, // Matikan di touch device agar performa HP tetap ringan
+      touchMultiplier: 2,
+    });
+
+    // Jalankan loop animasi frame-by-frame
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
   return (
-    <div className="relative w-full bg-black text-white selection:bg-gray-500/30 font-poppins overflow-x-hidden">
+    <div className="relative w-full bg-black text-white selection:bg-gray-500/30 font-poppins overflow-x-hidden scroll-smooth">
       
       {/* 1. Navbar Fixed */}
       <Navbar />
@@ -110,7 +138,7 @@ function App() {
                   handle="@rendykrisna"
                   status="Online"
                   contactText="Hire Me"
-                  avatarUrl="https://api.dicebear.com/9.x/notionists/svg?seed=Rendy"
+                  avatarUrl={fotoRendy}
                   showUserInfo={true}
                   enableTilt={true}
                   enableMobileTilt={false}
@@ -127,7 +155,7 @@ function App() {
 
       {/* 3. SCROLL VELOCITY */}
       <ScrollVelocity 
-        texts={["FULLSTACK DEVELOPER", "REACT JS", "LARAVEL", "CREATIVE DESIGN"]} 
+        texts={["FULLSTACK DEVELOPER", "REACT JS", "LARAVEL", "UI/UX"]} 
         velocity={1} 
         className="py-12"
       />
@@ -307,9 +335,15 @@ function App() {
       </section>
 
       {/* 7. CONTACT SECTION */}
-       <section id="contact" className="min-h-screen flex items-center justify-center border-b border-white/5">
-        <h1 className="text-3xl font-bold text-zinc-700">Contact</h1>
-      </section>
+     <section id="contact" className="min-h-screen flex items-center justify-center border-t border-white/5 bg-black relative overflow-hidden  md:pl-20">
+          {/* Background Ambient Glow (Opsional) */}
+          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
+          
+          {/* Panggil Komponen Contact Baru */}
+          <Contact />
+       </section>
+
+       <Footer />
 
     </div>
   );
