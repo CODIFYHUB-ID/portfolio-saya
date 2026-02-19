@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
-import { Download, ArrowRight, Github, Linkedin, ExternalLink } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Download, ArrowRight, Github, Linkedin, ExternalLink, ArrowLeft, X, ZoomIn, Clock } from "lucide-react";
 import Lenis from 'lenis';
+
 // --- COMPONENTS ---
 import Navbar from "./Navbar";
 import DotGrid from "./components/DotGrid/index";
@@ -10,18 +11,26 @@ import ScrollVelocity from "./components/ScrollVelocity/index";
 import SplitText from "./components/SplitText/index";
 import Lanyard from "./components/Lanyard/index";
 import LogoLoop from "./components/LogoLoop/index";
-import SpotlightCard from "./components/SpotlightCard/index";
 import Contact from "./components/Contact/index";
 import Footer from "./components/Footer/index";
 import fotoRendy from "@/assets/foto.png";
 import cv from "../public/cv.pdf";
 
-// --- IMPORT DATA DARI DATA.JS ---
+// --- IMPORT DATA ---
 import { techLogos, projects } from "./data";
 
 function App() {
+  const [selectedImage, setSelectedImage] = useState(null);
+  
+  // --- STATE BARU UNTUK FILTER KATEGORI ---
+  const [activeCategory, setActiveCategory] = useState('all'); 
+
+  // Logic Filter
+  const filteredProjects = activeCategory === 'all' 
+    ? projects 
+    : projects.filter(project => project.category === activeCategory);
+
   useEffect(() => {
-    // Inisialisasi Lenis (Smooth Scroll)
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -37,51 +46,39 @@ function App() {
       lenis.raf(time);
       requestAnimationFrame(raf);
     }
-
     requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
+    return () => lenis.destroy();
   }, []);
 
   return (
-    // Tambahkan h-screen dan overflow-hidden di wrapper utama jika ingin memastikan tidak ada scroll horizontal liar
     <div className="relative w-full bg-black text-white selection:bg-gray-500/30 font-poppins overflow-x-hidden">
+
+      {/* --- INJECT CSS UNTUK ANIMASI SCROLL INFINITE --- */}
+      <style>{`
+        @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+          animation: scroll 40s linear infinite;
+        }
+        .group:hover .animate-scroll {
+          animation-play-state: paused; /* Pause saat hover */
+        }
+      `}</style>
 
       {/* 1. Navbar Fixed */}
       <Navbar />
 
-      {/* 2. HERO SECTION - MODIFIED FOR FULL SCREEN IMPACT */}
-      {/* Perubahan Kunci:
-         1. Menggunakan h-[100dvh]: Memaksa tinggi section persis 100% tinggi viewport device (fix isu address bar di HP).
-         2. relative flex items-center justify-center: Memastikan konten benar-benar di tengah layar.
-         3. snap-start (opsional): Jika ingin efek snapping, tapi dengan Lenis biasanya cukup layouting saja.
-      */}
-      <section
-        id="hero"
-        className="relative h-[100dvh] w-full flex items-center justify-center border-b border-white/5 overflow-hidden"
-      >
-        {/* Background Animation Layer */}
+      {/* 2. HERO SECTION */}
+      <section id="hero" className="relative h-[100dvh] w-full flex items-center justify-center border-b border-white/5 overflow-hidden">
         <div className="absolute inset-0 z-0 w-full h-full">
-          <DotGrid
-            dotSize={2}
-            gap={24}
-            baseColor="#1a1a1a"
-            activeColor="#ffffff"
-            proximity={100}
-            shockRadius={200}
-          />
+          <DotGrid dotSize={2} gap={24} baseColor="#1a1a1a" activeColor="#ffffff" proximity={100} shockRadius={200} />
         </div>
-
-        {/* Gradient Orbs - Adjusted for Full Screen Balance */}
         <div className="absolute top-[-10%] right-0 w-[600px] h-[600px] bg-gradient-to-b from-white/10 to-transparent blur-[120px] rounded-full pointer-events-none opacity-50" />
         <div className="absolute bottom-0 left-[-10%] w-[500px] h-[500px] bg-zinc-800/20 blur-[100px] rounded-full pointer-events-none" />
 
-        {/* Hero Content */}
         <div className="relative z-10 container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center md:pl-40 h-full">
-
-          {/* Left Side: Text */}
           <div className="text-left space-y-6 order-2 lg:order-1 pointer-events-auto flex flex-col justify-center">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 w-fit backdrop-blur-md">
               <span className="relative flex h-2 w-2">
@@ -92,25 +89,11 @@ function App() {
             </div>
 
             <div className="space-y-1">
-              <h2 className="text-lg md:text-xl text-gray-400 font-medium tracking-wide">
-                Hello, I'm
-              </h2>
+              <h2 className="text-lg md:text-xl text-gray-400 font-medium tracking-wide">Hello, I'm</h2>
               <div className="text-4xl md:text-5xl font-bold leading-tight drop-shadow-lg min-h-[3.5rem] flex items-center">
-                <TextType
-                  as="h1"
-                  text={["Rendy Krisna", "Fullstack Developer"]}
-                  typingSpeed={80}
-                  deletingSpeed={50}
-                  pauseDuration={2500}
-                  loop={true}
-                  textColors={['#ffffff', '#9ca3af']}
-                  cursorCharacter="|"
-                  cursorClassName="text-gray-500 ml-1 font-light"
-                />
+                <TextType as="h1" text={["Rendy Krisna", "Fullstack Developer"]} typingSpeed={80} deletingSpeed={50} pauseDuration={2500} loop={true} textColors={['#ffffff', '#9ca3af']} cursorCharacter="|" cursorClassName="text-gray-500 ml-1 font-light" />
               </div>
-              <p className="text-xl text-gray-400 font-light pt-2">
-                Fullstack Developer
-              </p>
+              <p className="text-xl text-gray-400 font-light pt-2">Fullstack Developer</p>
             </div>
 
             <p className="text-zinc-500 text-sm md:text-base max-w-md leading-relaxed">
@@ -118,19 +101,11 @@ function App() {
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={cv}
-                className="group flex items-center gap-2 px-6 py-2.5 bg-white text-black text-sm font-bold rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-              >
-                <Download size={16} />
-                Download CV
+              <a href={cv} className="group flex items-center gap-2 px-6 py-2.5 bg-white text-black text-sm font-bold rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                <Download size={16} /> Download CV
               </a>
-              <a
-                href="#projects"
-                className="group flex items-center gap-2 px-6 py-2.5 bg-transparent border border-zinc-700 text-white text-sm font-medium rounded-full hover:bg-zinc-900 hover:border-white transition-all active:scale-95"
-              >
-                Projects
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              <a href="#projects" className="group flex items-center gap-2 px-6 py-2.5 bg-transparent border border-zinc-700 text-white text-sm font-medium rounded-full hover:bg-zinc-900 hover:border-white transition-all active:scale-95">
+                Projects <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
 
@@ -140,49 +115,24 @@ function App() {
             </div>
           </div>
 
-          {/* Right Side: Profile Card */}
           <div className="flex justify-center lg:justify-start order-1 lg:order-2 pointer-events-auto pl-0 md:pl-20 items-center">
             <div className="transform scale-90 md:scale-100 transition-transform">
-              <ProfileCard
-                name="M. Rendy Krisna"
-                title="Fullstack Developer"
-                handle="@rendykrisna"
-                status="Online"
-                contactText="Hire Me"
-                avatarUrl={fotoRendy}
-                showUserInfo={true}
-                enableTilt={true}
-                enableMobileTilt={false}
-                showIcon={true}
-                showBehindGlow={true}
-                behindGlowColor="rgba(255, 255, 255, 0.15)"
-                customInnerGradient="linear-gradient(135deg, #0f0f0f 0%, #27272a 100%)"
-                onContactClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              />
+              <ProfileCard name="M. Rendy Krisna" title="Fullstack Developer" handle="@rendykrisna" status="Online" contactText="Hire Me" avatarUrl={fotoRendy} showUserInfo={true} enableTilt={true} enableMobileTilt={false} showIcon={true} showBehindGlow={true} behindGlowColor="rgba(255, 255, 255, 0.15)" customInnerGradient="linear-gradient(135deg, #0f0f0f 0%, #27272a 100%)" onContactClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} />
             </div>
           </div>
         </div>
-        
-        {/* Scroll Indicator (Optional - Memberi hint user untuk scroll ke bawah) */}
+
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-zinc-600">
            <span className="text-xs tracking-widest uppercase opacity-50">Scroll</span>
         </div>
       </section>
 
       {/* 3. SCROLL VELOCITY */}
-      <ScrollVelocity
-        texts={["FULLSTACK DEVELOPER", "FRONTEND DEVELOPER", "BACKEND DEVELOPER", "FLUTTER DEVELOPER"]}
-        velocity={1}
-        className="py-12"
-      />
+      <ScrollVelocity texts={["FULLSTACK DEVELOPER", "FRONTEND DEVELOPER", "BACKEND DEVELOPER", "FLUTTER DEVELOPER"]} velocity={1} className="py-12" />
 
       {/* 4. ABOUT SECTION */}
-      <section
-        id="about"
-        className="min-h-screen flex items-center justify-center bg-zinc-950 py-24 border-b border-white/5 relative overflow-hidden md:pl-20"
-      >
+      <section id="about" className="min-h-screen flex items-center justify-center bg-zinc-950 py-24 border-b border-white/5 relative overflow-hidden md:pl-20">
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-
         <div className="container mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div className="space-y-6 order-2 lg:order-1">
             <div className="space-y-3">
@@ -191,11 +141,7 @@ function App() {
             </div>
 
             <div className="text-zinc-400 leading-relaxed text-lg md:text-xl text-justify min-h-[200px]">
-              <SplitText
-                text="I’m Muhammad Rendy Krisna, a full-stack developer passionate about building modern, high-performance applications with an intuitive user experience. I enjoy working with the latest technologies like Artificial Intelligence, Machine Learning, and cloud-based development, blending creativity with precision to deliver impactful solutions. With over three years of experience and more than 50 completed projects, I’m committed to helping users and businesses grow in the digital era through functional, aesthetic, and scalable digital products."
-                className="inline-block"
-                delay={15}
-              />
+              <SplitText text="I’m Muhammad Rendy Krisna, a full-stack developer passionate about building modern, high-performance applications with an intuitive user experience. I enjoy working with the latest technologies like Artificial Intelligence, Machine Learning, and cloud-based development, blending creativity with precision to deliver impactful solutions. With over three years of experience and more than 50 completed projects, I’m committed to helping users and businesses grow in the digital era through functional, aesthetic, and scalable digital products." className="inline-block" delay={15} />
             </div>
 
             <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10">
@@ -218,11 +164,7 @@ function App() {
             <div className="relative w-full max-w-[600px] h-[600px] bg-zinc-900/40 rounded-3xl border border-white/5 overflow-hidden shadow-2xl backdrop-blur-sm">
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent z-0 pointer-events-none"></div>
               <div className="relative z-10 w-full h-full cursor-grab active:cursor-grabbing">
-                <Lanyard
-                  position={[0, 0, 15]}
-                  gravity={[0, -40, 0]}
-                  fov={20}
-                />
+                <Lanyard position={[0, 0, 15]} gravity={[0, -40, 0]} fov={20} />
               </div>
             </div>
           </div>
@@ -235,95 +177,130 @@ function App() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tighter">Tech Stack</h2>
           <p className="text-zinc-400 max-w-xl mx-auto">Technologies and tools I use to craft high-performance digital solutions.</p>
         </div>
-
         <div className="w-full relative">
-          <LogoLoop
-            logos={techLogos}
-            speed={60}
-            direction="left"
-            logoHeight={50}
-            gap={80}
-            hoverSpeed={0}
-            scaleOnHover={true}
-            fadeOut={true}
-            fadeOutColor="#000000"
-            ariaLabel="Technology partners"
-          />
+          <LogoLoop logos={techLogos} speed={60} direction="left" logoHeight={50} gap={80} hoverSpeed={0} scaleOnHover={true} fadeOut={true} fadeOutColor="#000000" ariaLabel="Technology partners" />
           <div className="mt-10">
-            <LogoLoop
-              logos={[...techLogos].reverse()}
-              speed={60}
-              direction="right"
-              logoHeight={50}
-              gap={80}
-              hoverSpeed={0}
-              scaleOnHover={true}
-              fadeOut={true}
-              fadeOutColor="#000000"
-              ariaLabel="Technology partners reverse"
-            />
+            <LogoLoop logos={[...techLogos].reverse()} speed={60} direction="right" logoHeight={50} gap={80} hoverSpeed={0} scaleOnHover={true} fadeOut={true} fadeOutColor="#000000" ariaLabel="Technology partners reverse" />
           </div>
         </div>
       </section>
 
-      {/* 6. PROJECTS SECTION */}
-      <section id="projects" className="min-h-screen py-24 bg-zinc-950 border-b border-white/5 relative">
-        <div className="container mx-auto px-6">
-          <div className="mb-16 md:pl-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tighter">Selected Projects</h2>
-            <div className="w-24 h-1.5 bg-gradient-to-r from-zinc-700 to-transparent rounded-full mt-3"></div>
-          </div>
+      {/* 6. PROJECTS SECTION - MODIFIED (INFINITE CAROUSEL + FILTER) */}
+      <section id="projects" className="py-24 bg-zinc-950 border-b border-white/5 relative overflow-hidden flex flex-col justify-center">
+        
+        <div className="container mx-auto px-6 mb-10 md:pl-12">
+           <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+             <div>
+               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tighter uppercase">Selected Projects</h2>
+               <div className="w-24 h-1 bg-white mt-4"></div>
+             </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-0 md:px-12">
-            {projects.map((project, index) => (
-              <SpotlightCard
-                key={index}
-                className="h-full flex flex-col group cursor-default p-0 overflow-hidden border-zinc-800 bg-zinc-900/50"
-                spotlightColor="rgba(255, 255, 255, 0.1)"
-              >
-                <div className="relative w-full h-48 overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent opacity-80" />
-                </div>
-
-                <div className="flex-1 relative z-10 flex flex-col p-6 -mt-4">
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-zinc-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 mb-6 pt-4 border-t border-white/5">
-                    {project.techIcons.map((tech, i) => (
-                      <div key={i} className="group/icon relative">
-                        <div className={`text-zinc-500 transition-colors duration-300 ${tech.color}`}>
-                          {tech.icon}
-                        </div>
-                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-[10px] text-white rounded opacity-0 group-hover/icon:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/10">
-                          {tech.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-4 mt-auto">
-                    <a href={project.github} className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors bg-white/5 px-3 py-1.5 rounded-full hover:bg-white/10 border border-white/5">
-                      <Github size={14} />
-                      <span>Code</span>
-                    </a>
-                    <a href={project.link} className="flex items-center gap-2 text-sm text-zinc-400 hover:text-blue-400 transition-colors bg-white/5 px-3 py-1.5 rounded-full hover:bg-white/10 border border-white/5">
-                      <ExternalLink size={14} />
-                      <span>Live</span>
-                    </a>
-                  </div>
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
+             {/* UI Filter Tabs */}
+             <div className="flex gap-2 bg-zinc-900/50 p-1 rounded-lg border border-zinc-800">
+               {['all', 'web', 'app'].map((cat) => (
+                 <button 
+                   key={cat}
+                   onClick={() => setActiveCategory(cat)}
+                   className={`px-6 py-2 rounded-md text-sm font-medium transition-all uppercase tracking-wide ${
+                     activeCategory === cat 
+                     ? 'bg-white text-black shadow-lg' 
+                     : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                   }`}
+                 >
+                   {cat}
+                 </button>
+               ))}
+             </div>
+           </div>
         </div>
+
+        {/* Infinite Carousel Container */}
+        <div className="relative w-full overflow-hidden group">
+           {/* Fade Effect Kiri & Kanan */}
+           <div className="absolute top-0 left-0 z-10 w-12 md:w-32 h-full bg-gradient-to-r from-zinc-950 to-transparent pointer-events-none"></div>
+           <div className="absolute top-0 right-0 z-10 w-12 md:w-32 h-full bg-gradient-to-l from-zinc-950 to-transparent pointer-events-none"></div>
+
+           {/* Track Berjalan */}
+           <div className="flex w-max animate-scroll">
+              {/* Loop Data 2 kali agar animasi smooth tidak putus */}
+              {[...filteredProjects, ...filteredProjects].map((project, index) => (
+                <div 
+                  key={`${project.title}-${index}`}
+                  className="w-[85vw] md:w-[450px] mx-3 md:mx-4 bg-zinc-900/50 border border-zinc-800 flex flex-col relative hover:border-zinc-500 transition-colors duration-300 rounded-xl overflow-hidden shrink-0"
+                >
+                  {/* Image Section */}
+                  <div 
+                    className="relative w-full h-48 md:h-60 overflow-hidden cursor-pointer bg-zinc-800"
+                    onClick={() => setSelectedImage(project.image)}
+                  >
+                    <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 hover:scale-110 opacity-90 hover:opacity-100" />
+                    
+                    {/* Badge Zoom */}
+                    <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white text-xs flex items-center gap-1 border border-white/10 opacity-0 hover:opacity-100 transition-opacity">
+                       <ZoomIn size={12} /> Zoom
+                    </div>
+
+                    {/* Badge Duration */}
+                    {project.duration && (
+                      <div className="absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-white/10 px-3 py-1 flex items-center gap-2 rounded-full">
+                        <Clock size={12} className="text-zinc-400" />
+                        <span className="text-xs text-zinc-300 font-mono tracking-tight">{project.duration}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Content Section */}
+                  <div className="p-5 flex flex-col flex-1 border-t border-zinc-800">
+                    <div className="flex justify-between items-start mb-2">
+                       <h3 className="text-lg md:text-xl font-bold text-white uppercase tracking-tight line-clamp-1">
+                         {project.title}
+                       </h3>
+                    </div>
+                    
+                    <p className="text-zinc-400 text-xs md:text-sm leading-relaxed mb-6 line-clamp-3">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-auto space-y-5">
+                      {/* Icons */}
+                      <div className="flex flex-wrap gap-2">
+                        {project.techIcons.map((tech, i) => (
+                          <div key={i} className="relative group/icon p-1.5 bg-zinc-950 border border-zinc-800 rounded-md">
+                            <div className={`text-zinc-400 ${tech.color}`}>
+                              {tech.icon}
+                            </div>
+                            <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-white text-black text-[10px] font-bold opacity-0 group-hover/icon:opacity-100 transition-opacity rounded pointer-events-none whitespace-nowrap">
+                              {tech.name}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Links */}
+                      <div className="flex gap-2 border-t border-zinc-800/50 pt-4">
+                        <a href={project.github} className="flex-1 flex items-center justify-center gap-2 py-2 bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs uppercase tracking-wider hover:bg-white hover:text-black hover:border-white transition-all rounded group/btn">
+                          <Github size={14} /> Source
+                        </a>
+                        <a href={project.link} className="flex-1 flex items-center justify-center gap-2 py-2 bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs uppercase tracking-wider hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all rounded group/btn">
+                          Visit <ExternalLink size={14} />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+           </div>
+        </div>
+
+        {/* LIGHTBOX MODAL */}
+        {selectedImage && (
+          <div className="fixed inset-0 z-[999] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-300" onClick={() => setSelectedImage(null)}>
+            <button className="absolute top-6 right-6 text-zinc-400 hover:text-white transition-colors p-2 bg-zinc-900 border border-zinc-700 rounded-full z-50">
+              <X size={24} />
+            </button>
+            <img src={selectedImage} alt="Zoom Project" className="max-w-full max-h-[90vh] object-contain shadow-2xl border border-white/10" onClick={(e) => e.stopPropagation()} />
+          </div>
+        )}
       </section>
 
       {/* 7. CONTACT SECTION */}
