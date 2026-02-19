@@ -198,14 +198,14 @@ const Contact = () => {
             <ContactItem 
               icon={<Mail size={20} />}
               label="Direct Email"
-              value="rendykrisna@example.com"
-              href="mailto:rendykrisna@example.com"
+              value="muhammadrendykrisna@gmail.com"
+              href="mailto:muhammadrendykrisna@gmail.com"
             />
             <ContactItem 
               icon={<SiWhatsapp size={20} />}
               label="Fast Response"
-              value="+62 812 3456 7890"
-              href="https://wa.me/6281234567890"
+              value="+62 822 7537 3233"
+              href="https://wa.me/6282275373233"
             />
             <ContactItem 
               icon={<MapPin size={20} />}
@@ -217,9 +217,9 @@ const Contact = () => {
           <div className="pt-8 border-t border-white/10">
             <p className="text-sm text-zinc-500 mb-4 uppercase tracking-wider font-semibold">Social Media</p>
             <div className="flex gap-4">
-              <SocialBtn icon={<SiGithub size={20} />} href="https://github.com" />
-              <SocialBtn icon={<SiLinkedin size={20} />} href="https://linkedin.com" />
-              <SocialBtn icon={<SiInstagram size={20} />} href="https://instagram.com" />
+              <SocialBtn icon={<SiGithub size={20} />} href="https://github.com/Rendkrisna19" />
+              <SocialBtn icon={<SiLinkedin size={20} />} href="https://www.linkedin.com/in/rendy-krisna-27b6362a5/" />
+              <SocialBtn icon={<SiInstagram size={20} />} href="https://www.instagram.com/renndydev/" />
             </div>
           </div>
         </div>
