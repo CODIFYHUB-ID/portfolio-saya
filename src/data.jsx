@@ -117,4 +117,20 @@ export const projects = [
         link: "#",
         github: "#"
     },
+    {
+        title: "Zadd Apps Delivery",
+        category: "app", // KATEGORI WEB
+        description: "Pengembangan Aplikasi zadd Apps Delivery, sebuah platform pemesanan dan pengiriman makanan seperti goofood berbasis Flutter, Next js, Laravel . Aplikasi ini memungkinkan pengguna untuk memesan barang, melacak status pengiriman, dan memantau riwayat pesanan secara real-time.",
+        image: "/images/portfolio8.png",
+        duration: "1 Months",
+        techIcons: [
+            { icon: <SiFlutter size={18} />, color: "text-[#02569B]", name: "Flutter" },
+            { icon: <SiNextdotjs size={18} />, color: "text-[#FFCA28]", name: "Next.js" },
+            { icon: <SiLaravel size={18} />, color: "text-[#FF2D20]", name: "Laravel" },
+            { icon: <SiTailwindcss size={18} />, color: "text-[#FF2D20]", name: "Laravel" },
+
+        ],
+        link: "#",
+        github: "#"
+    },
 ];
