@@ -69,6 +69,7 @@ export default function Lanyard({ position = [0, 0, 30], gravity = [0, -40, 0], 
     </div>
   );
 }
+
 function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
   const band = useRef(),
     fixed = useRef(),
@@ -81,8 +82,17 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
     rot = new THREE.Vector3(),
     dir = new THREE.Vector3();
   const segmentProps = { type: 'dynamic', canSleep: true, colliders: false, angularDamping: 4, linearDamping: 4 };
+  
   const { nodes, materials } = useGLTF(cardGLB);
   const texture = useTexture(lanyard);
+
+  // --- TAMBAHAN UNTUK DEBUGGING KODE 3D NODE ---
+  useEffect(() => {
+    console.log("=== CEK NAMA NODE DI SINI ===", nodes);
+    console.log("=== CEK NAMA MATERIAL DI SINI ===", materials);
+  }, [nodes, materials]);
+  // ---------------------------------------------
+
   const [curve] = useState(
     () =>
       new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()])
@@ -104,6 +114,14 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
       return () => void (document.body.style.cursor = 'auto');
     }
   }, [hovered, dragged]);
+
+  // Perbaikan: Letakkan inisialisasi ini di dalam useEffect agar tidak menyebabkan error crash
+  useEffect(() => {
+    curve.curveType = 'chordal';
+    if (texture) {
+      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    }
+  }, [curve, texture]);
 
   useFrame((state, delta) => {
     if (dragged) {
@@ -133,9 +151,6 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
     }
   });
 
-  curve.curveType = 'chordal';
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-
   return (
     <>
       <group position={[0, 4, 0]}>
@@ -162,18 +177,28 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
               drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation())))
             )}
           >
-            <mesh geometry={nodes.card.geometry}>
-              <meshPhysicalMaterial
-                map={materials.base.map}
-                map-anisotropy={16}
-                clearcoat={isMobile ? 0 : 1}
-                clearcoatRoughness={0.15}
-                roughness={0.9}
-                metalness={0.8}
-              />
-            </mesh>
-            <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
-            <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
+            {/* PERBAIKAN: Ganti nodes.card menjadi nodes.card_1 */}
+            {nodes?.card_1 && (
+               <mesh geometry={nodes.card_1.geometry}>
+                 <meshPhysicalMaterial
+                   map={materials?.base?.map || null}
+                   color={materials?.base?.color || "white"} // Jaga-jaga kalau warna bawaannya hilang
+                   map-anisotropy={16}
+                   clearcoat={isMobile ? 0 : 1}
+                   clearcoatRoughness={0.15}
+                   roughness={0.9}
+                   metalness={0.8}
+                 />
+               </mesh>
+            )}
+
+            {nodes?.clip && (
+              <mesh geometry={nodes.clip.geometry} material={materials?.metal} material-roughness={0.3} />
+            )}
+            
+            {nodes?.clamp && (
+              <mesh geometry={nodes.clamp.geometry} material={materials?.metal} />
+            )}
           </group>
         </RigidBody>
       </group>
@@ -192,3 +217,5 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
     </>
   );
 }
+
+useGLTF.preload(cardGLB);

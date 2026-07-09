@@ -15,6 +15,7 @@ import Contact from "./components/Contact/index";
 import Footer from "./components/Footer/index";
 import fotoRendy from "@/assets/foto.png";
 import cv from "../public/cv.pdf";
+import Experience from "./components/Experience/index";
 
 // --- IMPORT DATA ---
 import { techLogos, projects } from "./data";
@@ -160,6 +161,8 @@ function App() {
             </div>
           </div>
 
+          
+
           <div className="order-1 lg:order-4 w-full flex justify-center lg:justify-end ">
             <div className="relative w-full max-w-[600px] h-[600px] bg-zinc-900/40 rounded-3xl border border-white/5 overflow-hidden shadow-2xl backdrop-blur-sm">
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent z-0 pointer-events-none"></div>
@@ -171,27 +174,67 @@ function App() {
         </div>
       </section>
 
-      {/* 5. TECH STACK SECTION */}
-      <section id="tools" className="py-24 flex flex-col items-center justify-center border-b border-white/5 bg-black overflow-hidden">
-        <div className="container mx-auto px-6 mb-12 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tighter">Tech Stack</h2>
-          <p className="text-zinc-400 max-w-xl mx-auto">Technologies and tools I use to craft high-performance digital solutions.</p>
+      <Experience />
+
+
+      {/* ================= TECH STACK (LOGO LOOP) ================= */}
+      <section 
+        id="tools" 
+        className="py-32 flex flex-col items-center justify-center border-b border-white/5 bg-black overflow-hidden relative"
+      >
+        {/* Efek Cahaya (Glow) di belakang logo agar lebih elegan */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-zinc-800/30 blur-[150px] rounded-full pointer-events-none z-0" />
+
+        <div className="container mx-auto px-6 mb-20 text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tighter">
+            Tech Stack
+          </h2>
+          <p className="text-zinc-400 max-w-xl mx-auto text-lg">
+            Technologies and tools I use to craft high-performance digital solutions.
+          </p>
         </div>
-        <div className="w-full relative">
-          <LogoLoop logos={techLogos} speed={60} direction="left" logoHeight={50} gap={80} hoverSpeed={0} scaleOnHover={true} fadeOut={true} fadeOutColor="#000000" ariaLabel="Technology partners" />
-          <div className="mt-10">
-            <LogoLoop logos={[...techLogos].reverse()} speed={60} direction="right" logoHeight={50} gap={80} hoverSpeed={0} scaleOnHover={true} fadeOut={true} fadeOutColor="#000000" ariaLabel="Technology partners reverse" />
-          </div>
+        
+        {/* Container Logo dengan jarak vertikal yang pas */}
+        <div className="w-full relative z-10 flex flex-col gap-14">
+          
+          {/* BARIS ATAS (Ke Kiri) */}
+          <LogoLoop 
+            logos={techLogos} 
+            speed={60} 
+            direction="left" 
+            logoHeight={80}   // UKURAN LOGO DIPERBESAR JADI 100px (Sangat pas dan proporsional)
+            gap={100}          // JARAK ANTAR LOGO DIPERLEBAR AGAR TIDAK DEMPET
+            hoverSpeed={0} 
+            scaleOnHover={true} 
+            fadeOut={true} 
+            fadeOutColor="#000000" 
+            ariaLabel="Technology partners" 
+          />
+          
+          {/* BARIS BAWAH (Ke Kanan) */}
+          <LogoLoop 
+            logos={[...techLogos].reverse()} 
+            speed={60} 
+            direction="right" 
+            logoHeight={80}   // UKURAN SAMA BESAR
+            gap={100}          // JARAK SAMA
+            hoverSpeed={0} 
+            scaleOnHover={true} 
+            fadeOut={true} 
+            fadeOutColor="#000000" 
+            ariaLabel="Technology partners reverse" 
+          />
+
         </div>
       </section>
 
       {/* 6. PROJECTS SECTION - MODIFIED (INFINITE CAROUSEL + FILTER) */}
-      <section id="projects" className="py-24 bg-zinc-950 border-b border-white/5 relative overflow-hidden flex flex-col justify-center">
+     <section id="projects" className="py-24 bg-zinc-950 border-b border-white/5 relative overflow-hidden flex flex-col justify-center">
         
         <div className="container mx-auto px-6 mb-10 md:pl-12">
            <div className="flex flex-col md:flex-row justify-between items-end gap-6">
              <div>
-               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tighter uppercase">Selected Projects</h2>
+               <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tighter uppercase">Projek unggulan</h2>
                <div className="w-24 h-1 bg-white mt-4"></div>
              </div>
 
@@ -226,17 +269,23 @@ function App() {
               {[...filteredProjects, ...filteredProjects].map((project, index) => (
                 <div 
                   key={`${project.title}-${index}`}
-                  className="w-[85vw] md:w-[450px] mx-3 md:mx-4 bg-zinc-900/50 border border-zinc-800 flex flex-col relative hover:border-zinc-500 transition-colors duration-300 rounded-xl overflow-hidden shrink-0"
+                  className="w-[85vw] md:w-[450px] mx-3 md:mx-4 bg-zinc-900/50 border border-zinc-800 flex flex-col relative hover:border-zinc-500 transition-colors duration-300 rounded-xl overflow-hidden shrink-0 group/card"
                 >
                   {/* Image Section */}
                   <div 
-                    className="relative w-full h-48 md:h-60 overflow-hidden cursor-pointer bg-zinc-800"
+                    className="relative w-full h-48 md:h-60 overflow-hidden cursor-pointer bg-black"
                     onClick={() => setSelectedImage(project.image)}
                   >
-                    <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 hover:scale-110 opacity-90 hover:opacity-100" />
+                    {/* --- MODIFIKASI DIMULAI DI SINI --- */}
+                    <img 
+                      src={project.image} 
+                      alt={project.title} 
+                      className="w-full h-full object-cover transition-all duration-700 hover:scale-110 grayscale blur-md opacity-50 group-hover/card:grayscale-0 group-hover/card:blur-none group-hover/card:opacity-100" 
+                    />
+                    {/* --- MODIFIKASI SELESAI DI SINI --- */}
                     
                     {/* Badge Zoom */}
-                    <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white text-xs flex items-center gap-1 border border-white/10 opacity-0 hover:opacity-100 transition-opacity">
+                    <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white text-xs flex items-center gap-1 border border-white/10 opacity-0 group-hover/card:opacity-100 transition-opacity">
                        <ZoomIn size={12} /> Zoom
                     </div>
 
@@ -302,7 +351,7 @@ function App() {
           </div>
         )}
       </section>
-
+      
       {/* 7. CONTACT SECTION */}
       <section id="contact" className="min-h-screen flex items-center justify-center border-t border-white/5 bg-black relative overflow-hidden md:pl-20">
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />

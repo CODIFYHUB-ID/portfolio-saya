@@ -133,4 +133,19 @@ export const projects = [
         link: "#",
         github: "#"
     },
+    {
+        title: "Company Profile SIT Khairul Imam",
+        category: "app", // KATEGORI WEB
+        description: "Pengembangan Company Profile SIT Khairul Imam, sebuah platform digital untuk menampilkan informasi dan prestasi sekolah berbasis Laravel, Next js, Tailwind css. Aplikasi ini memungkinkan pengguna untuk mengakses profil sekolah, melihat berita terbaru, dan memantau kegiatan sekolah secara real-time.",
+        image: "/images/portfolio9.png",
+        duration: "1 Months",
+        techIcons: [
+            { icon: <SiLaravel size={18} />, color: "text-[#02569B]", name: "Laravel" },
+            { icon: <SiMysql size={18} />, color: "text-[#FFCA28]", name: "MySQL" },
+            { icon: <SiTailwindcss size={18} />, color: "text-[#FF2D20]", name: "Tailwind CSS" },
+
+        ],
+        link: "https://sit-khairulimam.sch.id/",
+        github: "#"
+    },
 ];
