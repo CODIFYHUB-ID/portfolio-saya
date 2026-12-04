@@ -3,35 +3,18 @@
 // and per-page meta tags so Google and social previews see real titles and descriptions.
 //
 //   npm run build   (once, creates dist/)
-//   npm start       (runs this file)
+//   npm start       (runs server.js, which calls startServer() from this file)
+// No top-level await anywhere in this file: LiteSpeed (Hostinger) loads the entry with require().
+import { ROOT } from "./env.js"; // must stay the first import: loads .env.production
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-
-// Load .env.production (then .env) when the host does not inject variables itself.
-for (const file of [".env.production", ".env"]) {
-  const path = join(ROOT, file);
-  if (!existsSync(path)) continue;
-  for (const line of readFileSync(path, "utf8").split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, "$2");
-  }
-}
-process.env.NODE_ENV ||= "production";
-
-const { default: express } = await import("express");
-const { default: compression } = await import("compression");
-const { default: api } = await import("./app.js");
-const { createStore, loadSeed } = await import("./store.js");
+import express from "express";
+import compression from "compression";
+import api from "./app.js";
+import { createStore, loadSeed } from "./store.js";
 
 const DIST = join(ROOT, "dist");
-if (!existsSync(join(DIST, "index.html"))) {
-  console.error("dist/ belum ada. Jalankan `npm run build` dulu.");
-  process.exit(1);
-}
-
 const SITE_URL = (process.env.SITE_URL || "https://rendy-krisna.my.id").replace(/\/+$/, "");
 const DEFAULT_ORIGIN = "https://rendy-krisna.my.id";
 const PORT = Number(process.env.PORT) || 3000;
@@ -44,15 +27,7 @@ const slugify = (t = "") =>
 const abs = (url) => (!url ? `${SITE_URL}/og-image.jpg` : /^https?:\/\//.test(url) ? url : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`);
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
-let template = readFileSync(join(DIST, "index.html"), "utf8");
-if (SITE_URL !== DEFAULT_ORIGIN) template = template.split(DEFAULT_ORIGIN).join(SITE_URL);
-if (process.env.GOOGLE_SITE_VERIFICATION) {
-  template = template.replace(
-    "<!--app-head-->",
-    `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}" />\n  <!--app-head-->`
-  );
-}
-
+let template = ""; // dist/index.html, loaded in startServer()
 // Projects (cached 60s) for sitemap, project pages and crawlable home links.
 let store;
 let cache = { at: 0, items: [] };
@@ -111,6 +86,21 @@ const projectBody = (p) => `
 </main>`;
 
 // ------------------------------------------------------------------ server
+export function startServer() {
+if (!existsSync(join(DIST, "index.html"))) {
+  console.error("dist/ belum ada. Jalankan `npm run build` dulu.");
+  process.exit(1);
+}
+template = readFileSync(join(DIST, "index.html"), "utf8");
+if (SITE_URL !== DEFAULT_ORIGIN) template = template.split(DEFAULT_ORIGIN).join(SITE_URL);
+if (process.env.GOOGLE_SITE_VERIFICATION) {
+  template = template.replace(
+    "<!--app-head-->",
+    `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}" />
+  <!--app-head-->`
+  );
+}
+
 const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", true);
@@ -231,4 +221,9 @@ app.use((req, res) => {
   sendHtml(res, 404, render({ title: "Halaman tidak ditemukan | Rendy Krisna", description: "Halaman tidak ditemukan.", path: req.path, noindex: true }));
 });
 
-app.listen(PORT, () => console.log(`Portfolio berjalan di port ${PORT} (${SITE_URL})`));
+const server = app.listen(PORT, () => console.log(`Portfolio berjalan di port ${PORT} (${SITE_URL})`));
+return { app, server };
+}
+
+// `node server/production.js` starts directly; `server.js` (the hosting entry) calls startServer().
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) startServer();
