@@ -99,6 +99,7 @@ export default function AdminApp() {
   return (
     <Shell
       api={api}
+      authHeaders={authHeaders}
       account={devMode ? { email: "dev@localhost" } : { email: user.email, photo: user.photoURL }}
       onLogout={() => (devMode ? setDevMode(false) : signOut(auth))}
     />
@@ -117,7 +118,7 @@ function Logo() {
   );
 }
 
-function Shell({ api, account, onLogout }) {
+function Shell({ api, authHeaders, account, onLogout }) {
   const [page, setPage] = useState(pageFromHash);
   const [navOpen, setNavOpen] = useState(false);
   const [tipOpen, setTipOpen] = useState(true);
@@ -201,7 +202,7 @@ function Shell({ api, account, onLogout }) {
           <button className={`${btnGhost} lg:hidden mb-6`} onClick={() => setNavOpen(true)}>
             Menu
           </button>
-          <Component api={api} />
+          <Component api={api} authHeaders={authHeaders} />
         </main>
       </div>
     </Screen>

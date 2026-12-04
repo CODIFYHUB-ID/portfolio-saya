@@ -28,3 +28,6 @@ dist-ssr
 .vercel
 .env.production
 .env.*.local
+
+# Uploaded media (local dev)
+uploads/

@@ -42,6 +42,12 @@ Setelah jalan, cek:
 - `https://rendy-krisna.my.id/sitemap.xml` → daftar URL
 - `https://rendy-krisna.my.id/admin` → halaman login
 
+## Upload gambar & video
+
+- Upload dari `/admin` (beberapa gambar sekaligus, video MP4/WebM/MOV maksimal 20 MB). Gambar otomatis dikecilkan dan diubah ke WebP di browser sebelum diupload.
+- File disimpan di **`~/portfolio-uploads`** (home akun hosting), di luar folder aplikasi. Hostinger membuat folder aplikasi baru setiap kali Redeploy, jadi file yang disimpan di dalam folder aplikasi akan hilang. Lokasi bisa diganti lewat `UPLOAD_DIR`.
+- Cadangkan folder ini sesekali (File Manager → zip → download).
+
 ## 3. Firebase
 
 Firebase Console → project **portfolio-rendy** → Authentication → Settings → **Authorized domains** → tambahkan `rendy-krisna.my.id` (dan `www.rendy-krisna.my.id` kalau dipakai). Tanpa ini, login Google di `/admin` ditolak.

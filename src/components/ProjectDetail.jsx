@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Clock, ExternalLink, Github, Layers, X, ZoomIn } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Clock, ExternalLink, Github, Layers, Play, X, ZoomIn } from "lucide-react";
 import { linkProps, projectPath, slugify } from "../router";
 import { trackEvent } from "../track";
 
@@ -8,7 +8,6 @@ const hasLink = (url) => url && url !== "#";
 export default function ProjectDetail({ slug, projects }) {
   const index = projects.findIndex((p) => slugify(p.title) === slug);
   const project = projects[index];
-  const [zoom, setZoom] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -24,12 +23,6 @@ export default function ProjectDetail({ slug, projects }) {
     };
   }, [project]);
 
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e) => e.key === "Escape" && setZoom(false);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [zoom]);
 
   const backToProjects = linkProps("/#projects");
 
@@ -97,20 +90,8 @@ export default function ProjectDetail({ slug, projects }) {
           </div>
         </header>
 
-        {/* Hero image */}
-        {project.image && (
-          <button
-            type="button"
-            onClick={() => setZoom(true)}
-            className="group relative block w-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-950"
-            aria-label="Perbesar gambar"
-          >
-            <img src={project.image} alt={project.title} className="w-full max-h-[620px] object-cover object-top" />
-            <span className="absolute bottom-4 right-4 flex items-center gap-1 px-3 py-1.5 rounded-full bg-black/70 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">
-              <ZoomIn size={14} /> Perbesar
-            </span>
-          </button>
-        )}
+        {/* Gallery: images and videos */}
+        <Gallery key={slug} project={project} />
 
         {/* Body */}
         <div className="grid lg:grid-cols-[1fr_320px] gap-10">
@@ -182,15 +163,108 @@ export default function ProjectDetail({ slug, projects }) {
         )}
       </div>
 
-      {zoom && (
-        <div className="fixed inset-0 z-[999] bg-black/95 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setZoom(false)}>
-          <button className="absolute top-6 right-6 p-2 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white" aria-label="Tutup">
-            <X size={22} />
-          </button>
-          <img src={project.image} alt={project.title} className="max-w-full max-h-[90vh] object-contain" onClick={(e) => e.stopPropagation()} />
-        </div>
-      )}
     </main>
   );
 }
 
+
+/** Main viewer + thumbnails for a project's images and videos, with a zoom view for images. */
+function Gallery({ project }) {
+  const items = project.media?.length ? project.media : project.image ? [{ type: "image", url: project.image }] : [];
+  const [index, setIndex] = useState(0);
+  const [zoom, setZoom] = useState(false);
+  const current = items[index];
+
+  const go = (dir) => setIndex((i) => (i + dir + items.length) % items.length);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") setZoom(false);
+      if (items.length > 1 && e.key === "ArrowRight") go(1);
+      if (items.length > 1 && e.key === "ArrowLeft") go(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  });
+
+  if (!current) return null;
+
+  return (
+    <section className="space-y-3" aria-label="Galeri project">
+      <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950">
+        {current.type === "video" ? (
+          <video key={current.url} src={current.url} controls playsInline preload="metadata" className="w-full max-h-[620px] bg-black" />
+        ) : (
+          <button type="button" onClick={() => setZoom(true)} className="block w-full" aria-label="Perbesar gambar">
+            <img src={current.url} alt={`${project.title} (${index + 1}/${items.length})`} className="w-full max-h-[620px] object-contain bg-black" />
+            <span className="absolute bottom-4 right-4 flex items-center gap-1 px-3 py-1.5 rounded-full bg-black/70 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">
+              <ZoomIn size={14} /> Perbesar
+            </span>
+          </button>
+        )}
+
+        {items.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Sebelumnya"
+              className="absolute left-3 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-black/60 border border-white/15 text-white hover:bg-black/80"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Berikutnya"
+              className="absolute right-3 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-black/60 border border-white/15 text-white hover:bg-black/80"
+            >
+              <ChevronRight size={20} />
+            </button>
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-xs text-white tabular-nums">
+              {index + 1} / {items.length}
+            </span>
+          </>
+        )}
+      </div>
+
+      {items.length > 1 && (
+        <ul className="flex gap-3 overflow-x-auto pb-1">
+          {items.map((m, i) => (
+            <li key={m.url + i} className="shrink-0">
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Tampilkan ${m.type === "video" ? "video" : "gambar"} ${i + 1}`}
+                aria-current={i === index}
+                className={`relative block w-28 md:w-36 aspect-video overflow-hidden rounded-xl border-2 transition-colors ${
+                  i === index ? "border-white" : "border-transparent opacity-60 hover:opacity-100"
+                }`}
+              >
+                {m.type === "video" ? (
+                  <>
+                    <video src={m.url} muted preload="metadata" className="w-full h-full object-cover bg-black" />
+                    <span className="absolute inset-0 grid place-items-center bg-black/30">
+                      <Play size={18} className="text-white" />
+                    </span>
+                  </>
+                ) : (
+                  <img src={m.url} alt="" loading="lazy" className="w-full h-full object-cover bg-black" />
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {zoom && current.type === "image" && (
+        <div className="fixed inset-0 z-[999] bg-black/95 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setZoom(false)}>
+          <button className="absolute top-6 right-6 p-2 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white" aria-label="Tutup">
+            <X size={22} />
+          </button>
+          <img src={current.url} alt={project.title} className="max-w-full max-h-[90vh] object-contain" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
+    </section>
+  );
+}

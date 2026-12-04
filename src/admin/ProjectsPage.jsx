@@ -4,8 +4,9 @@ import {
 } from "lucide-react";
 import { toCard } from "../techIcons";
 import { btnGhost, btnPrimary, input, PageHeader, panel, Pill, Tabs } from "./ui";
+import MediaField from "./MediaField";
 
-const EMPTY = { title: "", category: "web", description: "", image: "", duration: "", tech: "", link: "", github: "" };
+const EMPTY = { title: "", category: "web", description: "", image: "", duration: "", tech: "", link: "", github: "", media: [] };
 const COLUMNS = [
   { key: "web", title: "Website", bar: "bg-[#338ced]" },
   { key: "app", title: "Aplikasi", bar: "bg-orange-400" },
@@ -13,9 +14,10 @@ const COLUMNS = [
 const pick = (p) => ({
   title: p.title, category: p.category, description: p.description, image: p.image,
   duration: p.duration, tech: p.tech, link: p.link, github: p.github, order: p.order,
+  media: p.media || [],
 });
 
-export default function ProjectsPage({ api }) {
+export default function ProjectsPage({ api, authHeaders }) {
   const [projects, setProjects] = useState(null);
   const [clicks, setClicks] = useState({});
   const [editing, setEditing] = useState(null);
@@ -57,7 +59,15 @@ export default function ProjectsPage({ api }) {
         ? api(`/projects/${id}`, { method: "PUT", body: JSON.stringify(toPayload(pick({ ...data, order: data.order }))) })
         : api("/projects", { method: "POST", body: JSON.stringify(toPayload({ ...data, order: nextOrder })) })
     );
-    if (ok) setEditing(null);
+    if (!ok) return;
+    // Only after a successful save: delete uploaded files that were removed from the gallery.
+    const kept = new Set([...(form.media || []).map((m) => m.url), form.image]);
+    for (const m of editing?.media || []) {
+      if (m.url.startsWith("/uploads/") && !kept.has(m.url)) {
+        api("/admin/upload", { method: "DELETE", body: JSON.stringify({ url: m.url }) }).catch(() => {});
+      }
+    }
+    setEditing(null);
   };
 
   const remove = (p) => {
@@ -80,7 +90,13 @@ export default function ProjectsPage({ api }) {
   const shown = (projects || []).filter((p) => filter === "all" || p.category === filter);
 
   const openNew = (category = "web") => setEditing({ ...EMPTY, category });
-  const openEdit = (p) => setEditing({ ...p, tech: (p.tech || []).join(", ") });
+  const openEdit = (p) =>
+    setEditing({
+      ...p,
+      tech: (p.tech || []).join(", "),
+      // Older projects only have a single image: start their gallery with it.
+      media: p.media?.length ? p.media : p.image ? [{ type: "image", url: p.image }] : [],
+    });
 
   return (
     <div className="space-y-8">
@@ -173,7 +189,15 @@ export default function ProjectsPage({ api }) {
         </ul>
       )}
 
-      {editing && <ProjectForm initial={editing} busy={busy} onCancel={() => setEditing(null)} onSave={save} />}
+      {editing && (
+        <ProjectForm
+          initial={editing}
+          busy={busy}
+          authHeaders={authHeaders}
+          onCancel={() => setEditing(null)}
+          onSave={save}
+        />
+      )}
     </div>
   );
 }
@@ -253,7 +277,7 @@ function IconBtn({ children, label, danger, ...props }) {
   );
 }
 
-function ProjectForm({ initial, busy, onCancel, onSave }) {
+function ProjectForm({ initial, busy, authHeaders, onCancel, onSave }) {
   const [form, setForm] = useState(initial);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
@@ -290,10 +314,16 @@ function ProjectForm({ initial, busy, onCancel, onSave }) {
         <Field label="Deskripsi">
           <textarea className={`${input} min-h-28`} value={form.description} onChange={set("description")} maxLength={2000} />
         </Field>
-        <Field label="Gambar (URL https://… atau path seperti /images/portfolio2.webp)">
-          <input className={input} value={form.image} onChange={set("image")} />
-          {form.image && <img src={form.image} alt="" className="mt-2 h-32 rounded-xl object-cover bg-black" />}
-        </Field>
+        <div className="space-y-1">
+          <span className="text-xs text-zinc-400">Gambar & video (yang bertanda Cover tampil di kartu project)</span>
+          <MediaField
+            value={form.media || []}
+            onChange={(media) => setForm((f) => ({ ...f, media }))}
+            cover={form.image}
+            onCoverChange={(image) => setForm((f) => ({ ...f, image }))}
+            authHeaders={authHeaders}
+          />
+        </div>
         <Field label="Teknologi (pisahkan dengan koma)">
           <input className={input} value={form.tech} onChange={set("tech")} placeholder="React, Express.js, PostgreSQL" />
           <div className="flex flex-wrap gap-3 mt-2">

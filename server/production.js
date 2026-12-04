@@ -80,7 +80,13 @@ const projectBody = (p) => `
 <main style="max-width:860px;margin:0 auto;padding:120px 24px;font-family:Poppins,Arial,sans-serif;color:#d4d4d8;background:#000">
   <p><a href="/#projects">← Kembali ke Projects</a></p>
   <h1 style="color:#fff">${esc(p.title)}</h1>
-  ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" style="max-width:100%" />` : ""}
+  ${(p.media?.length ? p.media : p.image ? [{ type: "image", url: p.image }] : [])
+    .map((m, i) =>
+      m.type === "video"
+        ? `<video src="${esc(m.url)}" controls preload="none" style="max-width:100%"></video>`
+        : `<img src="${esc(m.url)}" alt="${esc(p.title)} ${i + 1}" style="max-width:100%" />`
+    )
+    .join("")}
   <p>${esc(p.description || "")}</p>
   <p>Teknologi: ${esc((p.tech || []).join(", "))}</p>
 </main>`;

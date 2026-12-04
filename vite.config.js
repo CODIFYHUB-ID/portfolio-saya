@@ -57,9 +57,9 @@ export default defineConfig({
   },
   // During `npm run dev`, forward /api to the Express server (`npm run dev:api` or `dev:api:local`).
   server: {
-    proxy: { "/api": `http://localhost:${process.env.API_PORT || 3001}` },
+    proxy: { "/api": `http://localhost:${process.env.API_PORT || 3001}`, "/uploads": `http://localhost:${process.env.API_PORT || 3001}` },
   },
   preview: {
-    proxy: { "/api": `http://localhost:${process.env.API_PORT || 3001}` },
+    proxy: { "/api": `http://localhost:${process.env.API_PORT || 3001}`, "/uploads": `http://localhost:${process.env.API_PORT || 3001}` },
   },
 })
