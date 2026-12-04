@@ -9,7 +9,7 @@ Satu aplikasi Node.js menjalankan semuanya: website, API `/api`, admin `/admin`,
 | Root directory | `./` |
 | Package manager | npm |
 | Entry file | `server.js` |
-| Build command (kalau ada kolomnya) | `npm run build`. Boleh dikosongkan: `server.js` otomatis build sekali kalau `dist/` belum ada. |
+| Build command | kosongkan. Folder `dist/` sudah di-build di komputer dan ikut di-commit, karena shared hosting mematikan proses build yang berat. |
 
 ## 1. Environment variables
 
@@ -34,7 +34,7 @@ npm run build
 
 Upload folder `dist/`, `server/`, `api/`, `public/`, file `server.js`, `package.json`, `package-lock.json`, dan `.env.production`. Di hosting jalankan `npm install --omit=dev`, lalu start.
 
-Deploy dari GitHub (Hostinger "Deploy from repository"): cukup push ke branch `main`, lalu klik *Deploy* atau *Redeploy*. Environment variables diisi di panel.
+Deploy dari GitHub (Hostinger "Deploy from repository"): setiap kali kode berubah, jalankan dulu `npm run build` di komputer, commit folder `dist/` juga, push ke `main`, lalu klik *Redeploy*. Environment variables diisi di panel. `VITE_FIREBASE_*` ikut masuk saat build di komputer, dari `.env` / `.env.production`.
 
 Setelah jalan, cek:
 
