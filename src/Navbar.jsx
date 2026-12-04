@@ -1,157 +1,215 @@
-import React, { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { Menu, X } from "lucide-react";
-import TextType from "./components/TextType/index";
+import { useEffect, useRef, useState } from "react";
+import { Download, Github, Linkedin, X } from "lucide-react";
+import BorderGlow from "./components/BorderGlow/index";
+import fotoRendy from "@/assets/foto.webp";
+import { openCvModal } from "./components/CvModal";
+import { navigate } from "./router";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef(null);
-  const linkRefs = useRef([]);
-  const tl = useRef(null);
+const NAV_ITEMS = [
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Stack", href: "#tools" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
 
-  const navItems = [
-    { label: "Home", href: "#hero" },
-    { label: "About", href: "#about" },
-    { label: "Stack", href: "#tools" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  // --- Animasi Mobile Menu (GSAP) ---
-  useEffect(() => {
-    tl.current = gsap.timeline({ paused: true });
-
-    tl.current
-      .to(menuRef.current, {
-        height: "100vh",
-        duration: 0.5,
-        ease: "power3.inOut",
-        transformOrigin: "top",
-      })
-      .from(linkRefs.current, {
-        y: 50,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.4,
-        ease: "back.out(1.7)",
-      }, "-=0.2");
-  }, []);
-
-  // Handle Buka/Tutup Menu Mobile
-  useEffect(() => {
-    if (isOpen) {
-      tl.current.play();
-      document.body.style.overflow = 'hidden'; // Kunci scroll body saat menu buka
-    } else {
-      tl.current.reverse();
-      document.body.style.overflow = 'auto';
-    }
-  }, [isOpen]);
-
-  // --- FUNGSI SUPER SMOOTH SCROLL ---
-  // Menangani klik link dengan deteksi Lenis atau Fallback Native
-  const handleLinkClick = (e, href) => {
-    e.preventDefault(); 
-    setIsOpen(false); // Tutup menu mobile otomatis
-
-    const targetElement = document.querySelector(href);
-    if (!targetElement) return;
-
-    // 1. Integrasi Lenis (Jika Anda pasang window.lenis di App.jsx)
-    // Ini memberikan efek momentum scroll yang paling smooth
-    if (window.lenis) {
-      window.lenis.scrollTo(targetElement, {
-        offset: -80, // Tinggi navbar
-        duration: 1.5,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) // Easing custom
-      });
-    } 
-    // 2. Fallback Native (Jika tidak pakai Lenis)
-    else {
-      const headerOffset = 80;
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
-  };
-
-  return (
-    <>
-      {/* --- NAVBAR UTAMA --- */}
-      <nav className="fixed top-0 left-0 w-full z-50 px-6 py-4 transition-all duration-300 bg-black/50 backdrop-blur-lg border-b border-white/10">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          
-          {/* 1. LOGO KIRI */}
-          <a 
-            href="#hero" 
-            onClick={(e) => handleLinkClick(e, '#hero')} 
-            className="z-[60] flex items-center cursor-pointer group"
-          >
-             <div className="text-xl md:text-2xl font-bold tracking-wide">
-                <TextType
-                  text={["Rendy Krisna", "Fullstack Dev"]} 
-                  typingSpeed={100}
-                  deletingSpeed={50}
-                  pauseDuration={2000}
-                  textColors={['#ffffff', '#bababa']} 
-                  cursorCharacter="_"
-                  cursorClassName="text-white-500"
-                  loop={true} 
-                />
-             </div>
-          </a>
-
-          {/* 2. MENU DESKTOP */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleLinkClick(e, item.href)}
-                className="relative text-sm font-medium text-gray-300 hover:text-white transition-colors group py-2"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-          </div>
-
-          {/* 3. TOMBOL HAMBURGER */}
-          <button 
-            className="md:hidden text-white z-[60] focus:outline-none p-2"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* --- OVERLAY MOBILE MENU --- */}
-      <div 
-        ref={menuRef} 
-        className="fixed top-0 left-0 w-full h-0 bg-black z-40 overflow-hidden flex flex-col items-center justify-center"
-      >
-        <div className="flex flex-col gap-8 text-center">
-          {navItems.map((item, index) => (
-            <a
-              key={item.label}
-              href={item.href}
-              ref={(el) => (linkRefs.current[index] = el)}
-              onClick={(e) => handleLinkClick(e, item.href)}
-              className="text-4xl font-bold text-zinc-400 hover:text-white transition-colors tracking-tight"
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    </>
-  );
+// Edge-only glow like the reference: warm highlight turning purple/pink, only on the border line.
+const GLOW = {
+  edgeOnly: true,
+  glowColor: "40 80 80",
+  colors: ["#c084fc", "#f472b6", "#38bdf8"],
+  backgroundColor: "rgba(18, 20, 22, 0.62)",
+  glowIntensity: 0.55,
+  edgeSensitivity: 15,
 };
 
-export default Navbar;
+const scrollToSection = (href) => {
+  const el = document.querySelector(href);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - (href === "#hero" ? 0 : 96);
+  window.scrollTo({ top, behavior: "smooth" });
+};
+
+/** Highlights the section currently in view. */
+function useActiveSection() {
+  const [active, setActive] = useState("#hero");
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((i) => document.querySelector(i.href)).filter(Boolean);
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(`#${visible.target.id}`);
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const active = useActiveSection();
+  const panelRef = useRef(null);
+
+  const go = (e, href) => {
+    e.preventDefault();
+    setOpen(false);
+    if (location.pathname !== "/") return navigate(`/${href}`); // on a project page: back to home, then scroll
+    scrollToSection(href);
+  };
+
+  // Close the menu on Escape or a click outside.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onClick = (e) => !panelRef.current?.contains(e.target) && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onClick);
+    };
+  }, [open]);
+
+  const activeLabel = NAV_ITEMS.find((i) => i.href === active)?.label ?? "Home";
+
+  return (
+    <div ref={panelRef} className="fixed top-4 inset-x-0 z-50 flex flex-col items-center px-4 pointer-events-none">
+      <BorderGlow
+        {...GLOW}
+        borderRadius={999}
+        glowRadius={14}
+        coneSpread={12}
+        className="pointer-events-auto w-full max-w-[640px] backdrop-blur-xl backdrop-saturate-150"
+      >
+        <nav className="relative flex items-center gap-2 p-1.5 overflow-hidden rounded-full" aria-label="Navigasi utama">
+          {/* soft light sheen across the glass */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-full opacity-70"
+            style={{
+              background:
+                "radial-gradient(120% 140% at 58% 50%, rgba(148, 197, 205, 0.20) 0%, rgba(148, 197, 205, 0.06) 35%, transparent 65%)",
+            }}
+          />
+
+          {/* Avatar orb */}
+          <a
+            href="#hero"
+            onClick={(e) => go(e, "#hero")}
+            className="relative shrink-0 w-11 h-11 rounded-full p-[2px] bg-gradient-to-br from-white/40 via-white/10 to-white/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_14px_rgba(0,0,0,0.45)]"
+            aria-label="Ke atas"
+          >
+            <img src={fotoRendy} alt="Rendy Krisna" className="w-full h-full rounded-full object-cover object-top" />
+          </a>
+
+          {/* Desktop links */}
+          <ul className="relative hidden md:flex flex-1 items-center justify-center gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = active === item.href;
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => go(e, item.href)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`block px-4 py-2 rounded-full text-sm transition-all duration-300 ${
+                      isActive
+                        ? "text-white bg-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_10px_rgba(0,0,0,0.35)]"
+                        : "text-zinc-300 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Mobile: current section */}
+          <span className="relative md:hidden flex-1 text-center text-sm font-medium text-zinc-200 tracking-wide">{activeLabel}</span>
+
+          {/* Menu orb (three glass bars) */}
+          <button
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+            className="relative shrink-0 grid place-items-center w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/10 transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
+          >
+            {open ? (
+              <X size={18} className="text-white" />
+            ) : (
+              <span className="flex flex-col gap-[3px]">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="block w-5 h-[5px] rounded-full bg-gradient-to-b from-white/60 to-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]" />
+                ))}
+              </span>
+            )}
+          </button>
+        </nav>
+      </BorderGlow>
+
+      {/* Dropdown panel */}
+      <div
+        className={`pointer-events-auto mt-3 w-full max-w-[640px] origin-top transition-all duration-300 ${
+          open ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+        }`}
+        aria-hidden={!open}
+      >
+        <BorderGlow {...GLOW} borderRadius={28} glowRadius={14} coneSpread={18} className="backdrop-blur-xl">
+          <div className="p-3 grid gap-1">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-1 md:hidden">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  tabIndex={open ? 0 : -1}
+                  onClick={(e) => go(e, item.href)}
+                  className={`px-4 py-3 rounded-2xl text-sm text-center transition-colors ${
+                    active === item.href ? "bg-white/10 text-white" : "text-zinc-300 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <div className="grid grid-cols-3 gap-1">
+              <button
+                type="button"
+                tabIndex={open ? 0 : -1}
+                onClick={() => {
+                  setOpen(false);
+                  openCvModal();
+                }}
+                className="flex items-center justify-center gap-2 px-3 py-3 rounded-2xl text-sm text-zinc-200 hover:bg-white/5 hover:text-white"
+              >
+                <Download size={16} /> CV
+              </button>
+              <a
+                href="https://github.com/Rendkrisna19"
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={open ? 0 : -1}
+                className="flex items-center justify-center gap-2 px-3 py-3 rounded-2xl text-sm text-zinc-200 hover:bg-white/5 hover:text-white"
+              >
+                <Github size={16} /> GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/rendy-krisna-27b6362a5"
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={open ? 0 : -1}
+                className="flex items-center justify-center gap-2 px-3 py-3 rounded-2xl text-sm text-zinc-200 hover:bg-white/5 hover:text-white"
+              >
+                <Linkedin size={16} /> LinkedIn
+              </a>
+            </div>
+          </div>
+        </BorderGlow>
+      </div>
+    </div>
+  );
+}

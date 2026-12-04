@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -127,4 +126,30 @@ body {
     @apply bg-background text-foreground;
     scroll-behavior: smooth;
   }
+}
+/* Perf: freeze CSS animations in sections that are off screen (see usePauseOffscreenAnimations). */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes tt-cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Perf: skip rendering work (layout, paint, layerization) for sections far off screen. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }

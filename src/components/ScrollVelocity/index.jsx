@@ -7,7 +7,8 @@ import {
   useTransform,
   useMotionValue,
   useVelocity,
-  useAnimationFrame
+  useAnimationFrame,
+  useInView
 } from "framer-motion";
 
 const wrap = (min, max, v) => {
@@ -30,7 +31,11 @@ function ParallaxText({ children, baseVelocity = 100 }) {
   const x = useTransform(baseX, (v) => `${wrap(-20, -45, v)}%`);
 
   const directionFactor = useRef(1);
+  // Perf: don't move the text while it is off screen.
+  const rowRef = useRef(null);
+  const inView = useInView(rowRef);
   useAnimationFrame((t, delta) => {
+    if (!inView) return;
     let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
 
     if (velocityFactor.get() < 0) {
@@ -45,7 +50,7 @@ function ParallaxText({ children, baseVelocity = 100 }) {
   });
 
   return (
-    <div className="parallax" style={{ overflow: 'hidden', letterSpacing: '-2px', lineHeight: 0.8, margin: 0, whiteSpace: 'nowrap', display: 'flex', flexWrap: 'nowrap' }}>
+    <div ref={rowRef} className="parallax" style={{ overflow: 'hidden', letterSpacing: '-2px', lineHeight: 0.8, margin: 0, whiteSpace: 'nowrap', display: 'flex', flexWrap: 'nowrap' }}>
       <motion.div className="scroller" style={{ x, display: 'flex', whiteSpace: 'nowrap', flexWrap: 'nowrap', fontWeight: 600, textTransform: 'uppercase', fontSize: '64px' }}>
         <span style={{ display: 'block', marginRight: '30px' }}>{children} </span>
         <span style={{ display: 'block', marginRight: '30px' }}>{children} </span>

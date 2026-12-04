@@ -487,3 +487,9 @@
     border-radius: 50px;
   }
 }
+/* Perf: the holographic glow/shine animations repaint large blurred, blended layers every frame.
+   Run them only while the card is hovered/active; at rest the card keeps its current look. */
+.pc-card-wrapper:not(:hover):not(.active) .pc-card,
+.pc-card-wrapper:not(:hover):not(.active) .pc-shine {
+  animation-play-state: paused;
+}

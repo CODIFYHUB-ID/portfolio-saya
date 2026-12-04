@@ -44,6 +44,12 @@ const DotGrid = ({
   const wrapperRef = useRef(null);
   const canvasRef = useRef(null);
   const dotsRef = useRef([]);
+  // Perf: only redraw while something moves (pointer, inertia tweens) and while the grid is on screen.
+  const activeUntilRef = useRef(0);
+  const visibleRef = useRef(true);
+  const wake = (ms = 2500) => {
+    activeUntilRef.current = Math.max(activeUntilRef.current, performance.now() + ms);
+  };
   const pointerRef = useRef({
     x: 0,
     y: 0,
@@ -103,6 +109,7 @@ const DotGrid = ({
       }
     }
     dotsRef.current = dots;
+    wake(300);
   }, [dotSize, gap]);
 
   useEffect(() => {
@@ -114,6 +121,11 @@ const DotGrid = ({
     const draw = () => {
       const canvas = canvasRef.current;
       if (!canvas) return;
+      // Idle or off screen: keep the last frame, skip the ~2000 dot redraws.
+      if (!visibleRef.current || performance.now() > activeUntilRef.current) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -150,6 +162,17 @@ const DotGrid = ({
     draw();
     return () => cancelAnimationFrame(rafId);
   }, [proximity, baseColor, activeRgb, baseRgb, circlePath]);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([entry]) => {
+      visibleRef.current = entry.isIntersecting;
+      if (entry.isIntersecting) wake(300);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     buildGrid();
@@ -244,13 +267,20 @@ const DotGrid = ({
       }
     };
 
-    const throttledMove = throttle(onMove, 50);
+    const throttledMove = throttle((e) => {
+      wake();
+      onMove(e);
+    }, 50);
+    const onClickWake = (e) => {
+      wake(3000);
+      onClick(e);
+    };
     window.addEventListener('mousemove', throttledMove, { passive: true });
-    window.addEventListener('click', onClick);
+    window.addEventListener('click', onClickWake);
 
     return () => {
       window.removeEventListener('mousemove', throttledMove);
-      window.removeEventListener('click', onClick);
+      window.removeEventListener('click', onClickWake);
     };
   }, [maxSpeed, speedTrigger, proximity, resistance, returnDuration, shockRadius, shockStrength]);
 

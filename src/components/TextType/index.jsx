@@ -63,16 +63,11 @@ const TextType = ({
     return () => observer.disconnect();
   }, [startOnVisible]);
 
+  // Perf: blink the cursor with a CSS animation (runs on the compositor) instead of a GSAP tween,
+  // which changed the DOM every frame and forced the whole page to re-layerize continuously.
   useEffect(() => {
     if (showCursor && cursorRef.current) {
-      gsap.set(cursorRef.current, { opacity: 1 });
-      gsap.to(cursorRef.current, {
-        opacity: 0,
-        duration: cursorBlinkDuration,
-        repeat: -1,
-        yoyo: true,
-        ease: 'power2.inOut'
-      });
+      cursorRef.current.style.animation = `tt-cursor-blink ${cursorBlinkDuration * 2}s ease-in-out infinite`;
     }
   }, [showCursor, cursorBlinkDuration]);
 

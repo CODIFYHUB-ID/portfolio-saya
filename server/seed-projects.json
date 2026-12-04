@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Monitoring Control System PTPN IV",
+    "category": "web",
+    "description": "Pengembangan Monitoring Control System untuk PTPN IV Regional 2 Kebun Sei Rokan dengan 40+ modul. Platform manajemen terintegrasi untuk digitalisasi pengawasan operasional (anggaran, pemupukan), logistik (gudang, BBM), dan SDM (HRD). Menyajikan data real-time untuk mendukung keputusan strategis.",
+    "image": "/images/portoflio1.webp",
+    "duration": "12 Months",
+    "tech": ["React", "Express.js", "Node.js"],
+    "link": "https://ptpn4-regional3.my.id/",
+    "github": "#"
+  },
+  {
+    "title": "Solaria Resto Company Profile",
+    "category": "web",
+    "description": "Website resmi Solaria (solaria.co.id) sebagai representasi digital utama. Fitur mencakup katalog menu interaktif, promo terkini, dan Store Locator berbasis peta. Dibangun dengan antarmuka responsif untuk memperkuat branding dan aksesibilitas pelanggan.",
+    "image": "/images/portfolio2.webp",
+    "duration": "4 Months",
+    "tech": ["React", "Tailwind CSS", "Maps API"],
+    "link": "https://www.solariaresto.co.id/",
+    "github": "#"
+  },
+  {
+    "title": "Wesco Pertamina Logistics",
+    "category": "web",
+    "description": "Sistem solusi digital untuk manajemen distribusi bahan bakar. Mengelola Transportir, Tangky Delivery, Destinasi, hingga fitur teknis Salib Ukur dan Bon. Mengotomatisasi alur kerja administrasi dan mempercepat cetak report operasional.",
+    "image": "/images/portfolio3.webp",
+    "duration": "5 Months",
+    "tech": ["Flutter", "Dart", "Firebase"],
+    "link": "#",
+    "github": "#"
+  },
+  {
+    "title": "Sidijah - Ijazah Digital",
+    "category": "web",
+    "description": "Sistem Ijazah Digital (SIDIJAH) untuk manajemen penerbitan dan validasi ijazah elektronik. Dilengkapi dashboard statistik real-time, mapping data sekolah per kecamatan, dan fitur verifikasi keamanan dokumen.",
+    "image": "/images/portfolio4.webp",
+    "duration": "2 Months",
+    "tech": ["Laravel", "MySQL", "Tailwind CSS"],
+    "link": "#",
+    "github": "#"
+  },
+  {
+    "title": "Aplikasi Zuhri Kost",
+    "category": "app",
+    "description": "Pengembangan Aplikasi Kos-Kosan Zuhri, sebuah platform manajemen properti end-to-end yang dirancang untuk mendigitalisasi dan mengotomatisasi proses penyewaan kamar. Aplikasi ini memberikan pengalaman seamless bagi calon penghuni dengan fitur pemesanan kamar interaktif yang terintegrasi penuh dengan payment gateway Xendit untuk verifikasi pembayaran secara real-time dan aman. Selain itu, sistem ini mengakomodasi siklus hidup penyewaan secara lengkap, termasuk fitur kemudahan perpanjangan masa sewa kamar secara mandiri oleh penghuni, manajemen tagihan otomatis, serta dasbor pengelola untuk memantau ketersediaan kamar dan laporan finansial.",
+    "image": "/images/portfollio5.webp",
+    "duration": "1 Months",
+    "tech": ["Flutter", "Firebase"],
+    "link": "#",
+    "github": "#"
+  },
+  {
+    "title": "Aplikasi Tabungan SD Negeri 2 Siejumpa",
+    "category": "app",
+    "description": "Pengembangan Aplikasi Tabungan SD Negeri 2 Siejumpa, sebuah platform manajemen tabungan siswa berbasis Flutter dan Firebase. Aplikasi ini memungkinkan siswa untuk mengelola tabungan mereka secara mandiri, melihat riwayat transaksi, dan memantau saldo tabungan secara real-time.",
+    "image": "/images/portfolio6.webp",
+    "duration": "1 Months",
+    "tech": ["Flutter", "Firebase"],
+    "link": "#",
+    "github": "#"
+  },
+  {
+    "title": "Aplikasi Manajemen Gym",
+    "category": "app",
+    "description": "Pengembangan Aplikasi Manajemen Gym, sebuah platform manajemen keanggotaan dan pelatihan gym berbasis Flutter dan Firebase. Aplikasi ini memungkinkan pengguna untuk mendaftar keanggotaan, mengelola jadwal pelatihan, dan memantau progres kebugaran secara real-time.",
+    "image": "/images/portfolio7.webp",
+    "duration": "1 Months",
+    "tech": ["Flutter", "Firebase"],
+    "link": "#",
+    "github": "#"
+  },
+  {
+    "title": "Zadd Apps Delivery",
+    "category": "app",
+    "description": "Pengembangan Aplikasi Zadd Apps Delivery, sebuah platform pemesanan dan pengiriman makanan berbasis Flutter, Next.js, dan Laravel. Aplikasi ini memungkinkan pengguna untuk memesan makanan, melacak status pengiriman, dan memantau riwayat pesanan secara real-time.",
+    "image": "/images/portfolio8.webp",
+    "duration": "1 Months",
+    "tech": ["Flutter", "Next.js", "Laravel", "Tailwind CSS"],
+    "link": "#",
+    "github": "#"
+  },
+  {
+    "title": "Company Profile SIT Khairul Imam",
+    "category": "web",
+    "description": "Pengembangan Company Profile SIT Khairul Imam, sebuah platform digital untuk menampilkan informasi dan prestasi sekolah berbasis Laravel, Next.js, dan Tailwind CSS. Pengunjung dapat mengakses profil sekolah, melihat berita terbaru, dan memantau kegiatan sekolah.",
+    "image": "/images/portfolio9.webp",
+    "duration": "1 Months",
+    "tech": ["Laravel", "MySQL", "Tailwind CSS"],
+    "link": "https://sit-khairulimam.sch.id/",
+    "github": "#"
+  }
+]

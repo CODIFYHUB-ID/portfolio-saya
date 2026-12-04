@@ -2,40 +2,83 @@ import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Briefcase, Calendar, Mouse, ChevronDown } from "lucide-react";
 
-// Data Pengalaman Kerja (Sudah ditambahkan PTPN IV)
+// Data pengalaman kerja — disamakan dengan CV (urutan terbaru dulu).
 const experiences = [
   {
-    id: 1,
-    role: "Programmer Intern",
-    company: "PT. Multimas Nabati Asahan (Wilmar Group)",
-    date: "Jan 2026 - Mar 2026",
-    description: "Menganalisis dan mengembangkan fitur untuk 'Wilmar Super App' serta merancang Overtime Meal Voucher Management System (OMVMS).",
-    tech: ["PHP", "Laravel", "MySQL", "System Analysis"]
+    id: "octobees",
+    role: "Fullstack Developer",
+    company: "Octobees",
+    date: "Jul 2026 – Sekarang",
+    description:
+      "Menangani pengembangan end-to-end: arsitektur sistem, frontend, backend, hingga optimasi visibilitas digital klien.",
+    highlights: [
+      "Membangun Sistem Rekrutmen & Asesmen HR untuk Awi Coffee: psikotes online (IQ, DISC, tes teknis) dan verifikasi identitas berbasis OCR KTP.",
+      "Mengembangkan company profile klien internasional TLS Logistics Singapore (tlslogistics.sg).",
+      "Merancang ulang dan mengoptimasi performa motivatorindonesia.id, lengkap dengan integrasi analitik.",
+      "Mengelola strategi SEO dan GEO: struktur semantik, schema markup, dan kecepatan halaman.",
+    ],
+    tech: ["React.js", "Next.js", "Node.js", "OCR", "SEO", "GEO"],
   },
   {
-    id: 2,
-    role: "Founder & Fullstack Developer",
-    company: "CodifyHub.id",
-    date: "2024 - Present",
-    description: "Mendirikan dan memimpin agensi web development dengan tim 4 orang. Telah berhasil menyelesaikan lebih dari 200 proyek klien dengan performa tinggi.",
-    tech: ["React.js", "Next.js", "Tailwind CSS", "Node.js"]
+    id: "ptpn",
+    role: "Fullstack Developer",
+    company: "PTPN IV Regional 2 – Kebun Sei Rokan (Remote)",
+    date: "Jul 2025 – Jun 2026",
+    description:
+      "Mengembangkan Monitoring Control System (MCS) dengan 40+ modul yang digunakan oleh 5 kebun PTPN IV Regional 2.",
+    highlights: [
+      "Membangun modul RKAP & Investasi, Laporan Manajemen (LM76/LM77), Laporan Mingguan, Data Karyawan, dan Distribusi Alat Pertanian.",
+      "Proses manual berkurang hingga 60% dan kecepatan sistem naik hingga 30% lewat refactoring dan optimasi database.",
+      "Mendampingi deployment dan pelatihan pengguna hingga tingkat adopsi lebih dari 90%.",
+    ],
+    tech: ["React.js", "Express.js", "Node.js", "REST API"],
   },
   {
-    id: 3,
-    role: "Head of IPTEK Division",
-    company: "HMPS MI POLMED",
-    date: "2024 - 2025",
-    description: "Memimpin divisi Ilmu Pengetahuan dan Teknologi, mengelola anggota tim, serta menyelenggarakan berbagai program kerja dan pelatihan teknologi.",
-    tech: ["Leadership", "Event Management", "Team Building"]
+    id: "codifyhub",
+    role: "Fullstack Developer",
+    company: "Codifyhub.id",
+    date: "Mar 2024 – Jun 2026",
+    description:
+      "Menyelesaikan 50+ proyek website dan aplikasi untuk klien pemerintah, korporasi, dan UMKM bersama tim inti 4 orang.",
+    highlights: [
+      "Merancang arsitektur teknis, desain UI, dan strategi deployment server untuk setiap proyek klien.",
+      "Menangani proyek dari analisis kebutuhan hingga serah terima.",
+    ],
+    tech: ["React.js", "Next.js", "Laravel", "Tailwind CSS", "Flutter"],
   },
   {
-    id: 4,
-    role: "Fullstack Developer Contract",
-    company: "PTPN IV Regional 2 Kebun Sei Rokan",
-    date: "2025",
-    description: "Merancang dan membangun sistem internal monitoring controller system untuk kebutuhan efisiensi operasional perkebunan.",
-    tech: ["PHP", "Web Development", "Database System"]
-  }
+    id: "wilmar",
+    role: "Programmer (Magang)",
+    company: "PT Wilmar Nabati Asahan",
+    date: "Jan 2026 – Mar 2026",
+    description:
+      "Mengembangkan OMVMS, sistem web manajemen rekrutmen karyawan dan departemen dengan 20+ menu dan 6 role pengguna.",
+    highlights: [
+      "Mendigitalkan kupon lembur dari kertas menjadi berbasis barcode scanner, sehingga transaksi kantin lebih efisien dan akurat.",
+      "Membangun fitur perizinan digital untuk memantau keluar-masuk karyawan secara real-time oleh tim Security.",
+    ],
+    tech: ["PHP", "Laravel", "MySQL", "Barcode Scanner"],
+  },
+  {
+    id: "solaria",
+    role: "Frontend Web Developer (Kontrak)",
+    company: "Solaria (Remote)",
+    date: "Jul 2024 – Des 2025",
+    description:
+      "Merancang UI/UX dan mengembangkan landing page responsif untuk website company profile resmi Solaria, kini aktif di solaria.co.id.",
+    highlights: [],
+    tech: ["React.js", "Tailwind CSS", "UI/UX"],
+  },
+  {
+    id: "hima",
+    role: "Kepala Divisi IPTEK",
+    company: "Himpunan Mahasiswa Manajemen Informatika – Polmed (Organisasi)",
+    date: "Okt 2024 – Sep 2026",
+    description:
+      "Memimpin divisi IPTEK: menyelenggarakan Seminar Nasional \"Kolaborasi Efektif di Era Digital\" (150+ peserta dari 6 kampus) dan lomba website \"MI Techno Design\".",
+    highlights: [],
+    tech: ["Leadership", "Event Management"],
+  },
 ];
 
 const itemVariants = {
@@ -128,9 +171,20 @@ const Experience = () => {
                       </div>
                     </div>
 
-                    <p className="text-zinc-400 leading-relaxed text-sm md:text-base mb-6 text-justify">
+                    <p className="text-zinc-400 leading-relaxed text-sm md:text-base mb-4">
                       {exp.description}
                     </p>
+
+                    {exp.highlights.length > 0 && (
+                      <ul className="mb-6 space-y-2 text-sm text-zinc-400">
+                        {exp.highlights.map((h) => (
+                          <li key={h} className="flex gap-3">
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+                            <span className="leading-relaxed">{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     {/* Tech Badges */}
                     <div className="flex flex-wrap gap-2">

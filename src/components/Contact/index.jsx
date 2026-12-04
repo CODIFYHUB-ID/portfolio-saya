@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { db, auth, provider } from '../../firebase'; 
 import { collection, addDoc, serverTimestamp, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
+import { trackEvent } from '../../track';
 import { Send, LogIn, LogOut, Mail, MapPin, Lock } from 'lucide-react';
 import { SiGithub, SiLinkedin, SiInstagram, SiWhatsapp, SiGoogle } from 'react-icons/si';
 
@@ -34,13 +35,17 @@ const Contact = () => {
     }
   }, [user]);
 
-  // 3. Auto Scroll ke Bawah saat ada chat baru
+  // 3. Auto Scroll ke Bawah saat ada chat baru.
+  // Hanya scroll kotak chat-nya sendiri. scrollIntoView() dulu ikut menggeser seluruh halaman
+  // ke section Contact/footer setiap kali halaman dibuka, jadi hero tidak terlihat.
   useEffect(() => {
-    scrollRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    const box = scrollRef.current?.parentElement;
+    if (user && messages.length && box) box.scrollTop = box.scrollHeight;
+  }, [messages, user]);
 
   // Fungsi Login
   const handleLogin = async () => {
+    trackEvent('contact_login');
     try {
       await signInWithPopup(auth, provider);
     } catch (error) {
