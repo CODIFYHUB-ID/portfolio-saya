@@ -4,11 +4,12 @@ Satu aplikasi Node.js menjalankan semuanya: website, API `/api`, admin `/admin`,
 
 | Pengaturan di panel | Isi |
 |---|---|
-| Versi Node.js | 20 atau 22 |
-| Folder aplikasi | folder project ini |
-| Entry file / startup file | `server/production.js` |
-| Perintah build | `npm run build` |
-| Perintah start | `npm start` |
+| Preset framework | Express |
+| Versi Node.js | 20.x atau 22.x |
+| Root directory | `./` |
+| Package manager | npm |
+| Entry file | `server.js` |
+| Build command (kalau ada kolomnya) | `npm run build`. Boleh dikosongkan: `server.js` otomatis build sekali kalau `dist/` belum ada. |
 
 ## 1. Environment variables
 
@@ -31,7 +32,9 @@ Contoh tanpa rahasia ada di `.env.production.example`.
 npm run build
 ```
 
-Upload folder `dist/`, `server/`, `api/`, `public/`, `package.json`, `package-lock.json`, dan `.env.production`. Di hosting jalankan `npm install --omit=dev`, lalu start.
+Upload folder `dist/`, `server/`, `api/`, `public/`, file `server.js`, `package.json`, `package-lock.json`, dan `.env.production`. Di hosting jalankan `npm install --omit=dev`, lalu start.
+
+Deploy dari GitHub (Hostinger "Deploy from repository"): cukup push ke branch `main`, lalu klik *Deploy* atau *Redeploy*. Environment variables diisi di panel.
 
 Setelah jalan, cek:
 
