@@ -17,7 +17,7 @@ export default function ProjectDetail({ slug, projects }) {
   useEffect(() => {
     if (!project) return;
     const prevTitle = document.title;
-    document.title = `${project.title} | Portfolio Rendy Krisna`;
+    document.title = `${project.title} | Project Rendy Krisna`;
     trackEvent("project_detail", project.id);
     return () => {
       document.title = prevTitle;

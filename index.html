@@ -3,17 +3,71 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO: default (home). server/production.js rewrites these per page (e.g. /project/...). -->
+  <title>Muhammad Rendy Krisna | Fullstack Developer React, Node.js & AI</title>
+  <meta name="description" content="Portfolio Muhammad Rendy Krisna, Fullstack Developer di Medan. Membangun aplikasi web dengan React, Next.js, Node.js, Express, Laravel, serta integrasi AI, otomasi, SEO dan GEO. 30+ project untuk BUMN, korporasi, dan UMKM." />
+  <meta name="author" content="Muhammad Rendy Krisna" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://rendy-krisna.my.id/" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/og-image.jpg" />
+
+  <!-- Open Graph / social share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rendy Krisna" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Muhammad Rendy Krisna | Fullstack Developer React, Node.js & AI" />
+  <meta property="og:description" content="Fullstack Developer di Medan: React, Next.js, Node.js, Express, integrasi AI, otomasi, SEO dan GEO. Lihat project dan unduh CV." />
+  <meta property="og:url" content="https://rendy-krisna.my.id/" />
+  <meta property="og:image" content="https://rendy-krisna.my.id/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Muhammad Rendy Krisna | Fullstack Developer React, Node.js & AI" />
+  <meta name="twitter:description" content="Fullstack Developer di Medan: React, Next.js, Node.js, Express, integrasi AI, otomasi, SEO dan GEO." />
+  <meta name="twitter:image" content="https://rendy-krisna.my.id/og-image.jpg" />
+  <!--app-head-->
+
+  <!-- Structured data: who this site is about (Google Knowledge Panel / AI search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://rendy-krisna.my.id/#person",
+        "name": "Muhammad Rendy Krisna",
+        "jobTitle": "Fullstack Developer",
+        "url": "https://rendy-krisna.my.id/",
+        "image": "https://rendy-krisna.my.id/og-image.jpg",
+        "email": "mailto:muhammadrendykrisna@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Medan", "addressRegion": "Sumatera Utara", "addressCountry": "ID" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Politeknik Negeri Medan" },
+        "knowsAbout": ["React", "Next.js", "Node.js", "Express.js", "Laravel", "Python", "Golang", "Rust", "PostgreSQL", "Docker", "CI/CD", "Large Language Model", "Agentic AI", "SEO", "Generative Engine Optimization"],
+        "sameAs": ["https://github.com/Rendkrisna19", "https://www.linkedin.com/in/rendy-krisna-27b6362a5"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://rendy-krisna.my.id/#website",
+        "url": "https://rendy-krisna.my.id/",
+        "name": "Rendy Krisna",
+        "inLanguage": "id-ID",
+        "publisher": { "@id": "https://rendy-krisna.my.id/#person" }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" />
-
-  <title>portfolio Rendy Krisna</title>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><!--app-html--></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
