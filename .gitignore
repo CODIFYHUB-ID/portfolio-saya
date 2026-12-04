@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+# dist/ IS committed: shared hosting cannot run the Vite build (process limits). Rebuild with `npm run build` before pushing.
 dist-ssr
 *.local
 
